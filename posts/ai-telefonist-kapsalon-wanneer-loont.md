@@ -115,7 +115,7 @@ Voor verreweg de meeste inkomende oproepen (afspraak maken, openingstijden, loca
 Als je na deze 5 vragen ja zegt: de praktische kant is verrassend simpel.
 
 1. **Plan een gratis kennismaking**, we kijken samen naar je huidige telefoonstroom, je standaard prijzen, en je openingstijden.
-2. **Wij stellen de AI in**, we trainen 'm op jouw salonnaam, je menu, je behandeltijden, je openingstijden, en je standaard antwoorden.
+2. **Wij stellen de AI in**, we trainen 'm op jouw salonnaam, je menu, je behandeltijden, je openingstijden, en je standaard antwoorden. Welke gegevens daarvoor nodig zijn, lees je in [AI-telefonist trainen: hoeveel data heb je nodig](/blog/ai-telefonist-trainen-kapsalon-hoeveel-data).
 3. **Test in een proefperiode**, je test eerst zelf met een paar oproepen. Klink je goed? Dan koppelen we 'm aan je vaste nummer.
 4. **Doorschakelen**, je vaste lijn schakelt door naar de AI op de momenten dat je dat wilt (bijvoorbeeld na 18:00 + tijdens behandelingen).
 5. **Wij monitoren mee**, de eerste 2 weken kijken we mee naar elke oproep en optimaliseren waar nodig.

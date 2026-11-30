@@ -40,7 +40,7 @@ Plan de week niet in december of vlak voor de zomer. Kies een week met een norma
 
 Op de vrijdag ervoor doe je in 45 minuten vier dingen:
 
-- **Kies de tool en de omgeving.** Een CRM dat in je agenda zit, werkt bijna altijd beter dan een los systeem ernaast. Eén login, één klantenlijst.
+- **Kies de tool en de omgeving.** Een CRM dat in je agenda zit, werkt bijna altijd beter dan een los systeem ernaast. Eén login, één klantenlijst. Werk je met DaVinci, lees dan eerst of je [DaVinci vervangt of er iets naast zet](/blog/davinci-salonsoftware-vervangen-of-ernaast-zetten).
 - **Exporteer je klantenlijst** uit je huidige agenda of kassa als bestand. Kijk alleen of het bestand opent en of de telefoonnummers erin staan.
 - **Wijs een CRM-eigenaar aan.** Denk aan de persoon die nu al de agenda bijhoudt. Dat ben jij, of de stylist die het meest met de tablet werkt. Deze persoon beantwoordt vragen en doet de wekelijkse check.
 - **Zet 2 trainingsmomenten van 30 minuten in de agenda**, op woensdag en donderdag voor opening. Iedereen is erbij, ook de stagiair.
@@ -63,7 +63,7 @@ Kies één moment waarop invoeren gebeurt, gekoppeld aan iets wat al vastligt, b
 
 ## Dag 2: agenda, kassa en actieve klanten koppelen
 
-Dag 2 is de technische dag en kost 2 uur. Je koppelt het CRM aan je agenda en kassa, en je zet je klanten erin.
+Dag 2 is de technische dag en kost 2 uur. Je koppelt het CRM aan je agenda en kassa, en je zet je klanten erin. Draaien je kassa en agenda nu nog als twee losse systemen, lees dan eerst [kassa en agenda: één systeem of twee losse?](/blog/kassa-software-kapsalon-een-systeem-of-twee), want dat bepaalt wat je vandaag koppelt.
 
 Zet alleen klanten over die in de laatste 12 maanden zijn geweest. Van een oude lijst met 2.000 namen is vaak maar een klein deel nog actief. De rest komt vanzelf weer in beeld als ze opnieuw boeken. Dat scheelt dagen werk en een vervuilde lijst.
 
