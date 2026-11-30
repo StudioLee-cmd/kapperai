@@ -150,7 +150,7 @@ Hier zit het echte trainen. Na elk gesprek krijg je een samenvatting via WhatsAp
 
 Denk aan wat je in de eerste weken toevoegt: een vraag over cadeaubonnen, of iemand een hond mee mag nemen, of je op tweede paasdag open bent. Elk antwoord is 1 zin. Na 4 weken komen er meestal nog maar 1 of 2 nieuwe regels per week bij.
 
-Die gesprekken leveren meer op dan losse regels. Laat je ze binnenkomen in een [crm voor kappers](/crm), dan zie je per klant wie belde, wat er geregeld is en wanneer. Een afspraak die de telefonist boekt, krijgt via [automatische herinneringen kapsalon](/automatisering) meteen een bevestiging en een herinnering. En wil je weten hoeveel telefoontjes er nu onbeantwoord blijven, lees dan [ons stuk over gemiste telefoontjes](/blog/gemiste-telefoontjes-kapper-boekingen).
+Die gesprekken leveren meer op dan losse regels. Laat je ze binnenkomen in een [crm voor kappers](/crm), dan zie je per klant wie belde, wat er geregeld is en wanneer. Hoe je zo'n CRM in vijf werkdagen invoert zonder dat je team afhaakt, lees je in [onze roadmap voor een CRM-implementatie](/blog/crm-implementatie-kapsalon-roadmap-5-dagen). Een afspraak die de telefonist boekt, krijgt via [automatische herinneringen kapsalon](/automatisering) meteen een bevestiging en een herinnering. En wil je weten hoeveel telefoontjes er nu onbeantwoord blijven, lees dan [ons stuk over gemiste telefoontjes](/blog/gemiste-telefoontjes-kapper-boekingen).
 
 ## Veelgestelde vragen
 

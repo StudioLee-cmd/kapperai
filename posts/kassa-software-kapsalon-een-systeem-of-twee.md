@@ -117,14 +117,14 @@ Kies je voor één systeem, of wil je juist een koppeling tussen twee losse, dan
 3. **Check de export.** Kun je je klanten, afspraken en bonnen exporteren? Je verkoopadministratie moet je 7 jaar bewaren, ook als je overstapt.
 4. **Test met 3 afspraken.** Boek, wijzig en reken 3 proefafspraken af voordat je echte klanten overzet.
 5. **Zet eerst de agenda over, dan de kassa.** Of andersom, maar nooit allebei in dezelfde week.
-6. **Laat je boekhouder meekijken.** Een nieuwe kassa raakt je btw en je dagafsluiting. Een gesprek van 30 minuten voorkomt een kwartaal vol correcties.
+6. **Laat je boekhouder meekijken.** Een nieuwe kassa raakt je btw en je dagafsluiting. Een gesprek van 30 minuten voorkomt een kwartaal vol correcties. Hoe bon, factuur, payout en btw-aangifte daarna op elkaar aansluiten, lees je in [boekhouding kapsalon automatiseren](/blog/boekhouding-kapsalon-automatiseren-facturen-payout).
 7. **Zet daarna pas de opvolging aan.** Bedankje na betaling, herinnering na 5 weken: dat doe je pas als de koppeling 2 weken goed loopt.
 
 ## Veelgestelde vragen
 
 ### Kan ik mijn bestaande kassa houden en alleen een nieuwe agenda nemen?
 
-Ja, dat kan prima. Veel salons doen dat. Vraag wel na of de nieuwe agenda een koppeling met je kassa heeft, of dat je per afrekening blijft overtypen. Zonder koppeling houd je de nadelen van twee losse systemen.
+Ja, dat kan prima. Veel salons doen dat. Vraag wel na of de nieuwe agenda een koppeling met je kassa heeft, of dat je per afrekening blijft overtypen. Zonder koppeling houd je de nadelen van twee losse systemen. Draai je DaVinci, dan lees je in [DaVinci salonsoftware: vervangen of ernaast zetten](/blog/davinci-salonsoftware-vervangen-of-ernaast-zetten) wanneer uitbreiden beter is dan overstappen.
 
 ### Is één pakket altijd goedkoper?
 
