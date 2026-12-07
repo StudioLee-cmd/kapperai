@@ -154,6 +154,8 @@ Je hoeft niet alles tegelijk te doen. Kies de route die past bij waar je nu staa
 
 Meet na 8 weken: hoeveel nieuwe klanten kwamen er, via welke route, en hoeveel kwamen terug? Dat ene lijstje laat zien waar je tijd het meest oplevert.
 
+Wil je zonder advertentiebudget beginnen, kies dan één van deze [gratis manieren om je kapsalon te promoten](/blog/kapsalon-promoten-gratis-nieuwe-klanten).
+
 ## Veelgestelde vragen
 
 ### Hoeveel tijd kost marketing voor kappers per week?
