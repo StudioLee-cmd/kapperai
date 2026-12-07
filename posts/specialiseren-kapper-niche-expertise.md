@@ -46,6 +46,8 @@ Waar word je enthousiast van? Welke klussen vind je het leukst? Als je ergens va
 
 Hoeveel andere kappers in je regio bieden dezelfde specialisatie? Hoe groot is de vraag? Gebruik je [Google Bedrijfsprofiel](/blog/google-bedrijfsprofiel-kapper-optimaliseren) om te zien waar klanten naar zoeken.
 
+Wil je weten waar nog ruimte ligt in jouw buurt, begin dan met een [concurrentieanalyse voor je kapsalon](/blog/concurrentieanalyse-kapper-onderscheiden).
+
 ### Begin klein
 
 Je hoeft niet van de ene dag op de andere je hele aanbod te wijzigen. Begin met het uitlichten van je specialisatie op je website, [social media](/social-media) en in gesprekken met klanten.
@@ -59,6 +61,8 @@ Eenmaal gekozen moet iedereen het weten. Dat doe je via:
 - **Google**: optimaliseer je profiel met specialisatie-trefwoorden
 - **Reviews**: vraag klanten specifiek te benoemen wat je goed doet via [Google reviews](/blog/meer-google-reviews-als-kapper)
 - **In de salon**: visuals, producten en gesprekken die je expertise bevestigen
+
+Wil je vaker horen wat klanten van je specialisme vinden, lees dan hoe je na een afspraak [automatisch om een review vraagt](/blog/reviews-automatisch-verzamelen-kapper).
 
 ## De valkuil van te breed blijven
 
