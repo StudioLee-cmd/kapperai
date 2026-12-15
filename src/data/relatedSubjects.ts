@@ -29,11 +29,7 @@ export const relatedSubjects: RelatedSubjects = {
                 "kapperswebsite-bezoeker-tot-boeking",
                 "online-boekingssysteem-kapper-4-opties-vergeleken",
                 "same-day-boeking-kapsalon",
-                "chatbot-koppelen-salonsoftware-agenda",
-                "chatbot-vs-faq-pagina-kapper-boekingen"
-            ],
-            "offered": [
-                "kapsalon-website-snelheid-laadtijd-boekingen"
+                "chatbot-koppelen-salonsoftware-agenda"
             ]
         },
         "afspraken-en-no-shows": {
@@ -52,13 +48,13 @@ export const relatedSubjects: RelatedSubjects = {
             "label": "kassa en betalingen",
             "articles": [
                 "kassasysteem-kapsalon-pin-btw-dagafsluiting",
-                "boekhouding-kapsalon-automatiseren-facturen-payout"
-            ],
-            "offered": [
-                "aanbetaling-kapsalon-deposit-no-shows"
+                "boekhouding-kapsalon-automatiseren-facturen-payout",
+                "kassa-software-kapsalon-een-systeem-of-twee"
             ]
         }
     },
-    "noCard": [],
+    "noCard": [
+        "no-show-kosten-kapsalon"
+    ],
     "apart": {}
 };
