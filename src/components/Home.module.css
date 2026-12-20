@@ -47,6 +47,10 @@
 
 .hero {
     border-bottom: 1px solid var(--line);
+}
+
+.hero,
+.offer {
     background-color: var(--sheet);
     background-image:
         linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
@@ -86,7 +90,8 @@
     display: block;
 }
 
-.headline em {
+.headline em,
+.offer em {
     font-family: var(--font-caveat), cursive;
     font-style: normal;
     letter-spacing: -.025em;
@@ -363,7 +368,6 @@
 }
 
 .offer {
-    background: var(--sheet);
     border-block: 1px solid var(--line);
     scroll-margin-top: 64px;
 }
@@ -373,6 +377,23 @@
     justify-content: space-between;
     align-items: center;
     gap: 18px 36px;
+}
+
+.offer em {
+    position: relative;
+    display: inline-block;
+    margin-inline-end: .06em;
+    font-size: 1.15em;
+}
+
+.offer em::after {
+    position: absolute;
+    inset: auto 0 -.03em;
+    height: .09em;
+    border-radius: 65% 35% 55% 40%;
+    background: var(--gold);
+    transform: rotate(-2deg);
+    content: '';
 }
 
 .offer p {

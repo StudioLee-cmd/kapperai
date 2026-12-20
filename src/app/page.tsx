@@ -75,7 +75,7 @@ export default function HomePage() {
             <Hero />
             <div className={styles.priceLine}>
                 <div>
-                    <p>Je salonwebsite online <strong>vanaf €{ezidaPlan.price} {ezidaPlan.period}</strong>.</p>
+                    <p>Salonwebsite met chatbot <strong>vanaf €{ezidaPlan.price} {ezidaPlan.period}</strong>.</p>
                     <Link href="/tarieven">Bekijk de tarieven</Link>
                     <Link href={trialLink.url}>{trialLink.text}</Link>
                 </div>
@@ -103,7 +103,7 @@ export default function HomePage() {
             <section className={styles.offer} aria-labelledby="offer-heading">
                 <div className={styles.section}>
                     <div>
-                        <h2 id="offer-heading">Eerst zien hoe je nieuwe site eruitziet?</h2>
+                        <h2 id="offer-heading">Eerst zien hoe <em>je nieuwe site</em> eruitziet?</h2>
                         <p>Vraag een gratis ontwerp aan voor je kapsalon. Het ontwerp is van jou.</p>
                     </div>
                     <div className={styles.actions}>
