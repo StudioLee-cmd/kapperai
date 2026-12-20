@@ -4,6 +4,7 @@ import { publicContacts } from "@/data/publicContacts";
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { HiChevronDown } from 'react-icons/hi2';
 import Container from '@/components/Container';
 import '@/components/Home.module.css';
 
@@ -55,7 +56,7 @@ const FreeTrialPage = () => {
     const [formData, setFormData] = useState({
         email: '',
         businessName: '',
-        niche: 'kapper',
+        niche: 'Kappers',
         consent_account: false,
         consent_promotie: false,
     });
@@ -190,22 +191,25 @@ const FreeTrialPage = () => {
                                 <label htmlFor="niche" className="block text-sm font-semibold text-foreground mb-2">
                                     Niche <span className="text-red-500">*</span>
                                 </label>
-                                <select
-                                    id="niche"
-                                    name="niche"
-                                    required
-                                    value={formData.niche}
-                                    onChange={handleChange}
-                                    className={`${fieldClass} cursor-pointer`}
-                                    disabled={isLoading}
-                                >
-                                    <option value="">Selecteer je branche...</option>
-                                    {NICHE_OPTIONS.map((niche) => (
-                                        <option key={niche} value={niche}>
-                                            {niche}
-                                        </option>
-                                    ))}
-                                </select>
+                                <div className="relative">
+                                    <select
+                                        id="niche"
+                                        name="niche"
+                                        required
+                                        value={formData.niche}
+                                        onChange={handleChange}
+                                        className={`${fieldClass} appearance-none pr-10 cursor-pointer`}
+                                        disabled={isLoading}
+                                    >
+                                        <option value="">Selecteer je branche...</option>
+                                        {NICHE_OPTIONS.map((niche) => (
+                                            <option key={niche} value={niche}>
+                                                {niche}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    <HiChevronDown aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-foreground" />
+                                </div>
                             </div>
 
                             {/* AI-Act art. 50 — de informeer-plicht op het aanmeld-moment.

@@ -1,6 +1,5 @@
 'use client';
 
-import dynamic from "next/dynamic";
 import Link from 'next/link';
 import Image from 'next/image';
 import React, { useState, useRef, useEffect } from 'react';
@@ -8,10 +7,10 @@ import { Transition } from '@headlessui/react';
 import { HiOutlineXMark, HiBars3 } from 'react-icons/hi2';
 
 import Container from './Container';
-const StartChoiceModalLazy = dynamic(() => import('./StartChoiceModal'), { ssr: false });
 import { AnimatedThemeToggler } from './ui/animated-theme-toggler';
 import { siteDetails } from '@/data/siteDetails';
 import { menuItems } from '@/data/menuItems';
+import { homeAsks } from '@/data/hero';
 
 const Header: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -28,7 +27,6 @@ const Header: React.FC = () => {
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
-    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const toggleMenu = () => {
         setIsOpen(!isOpen);
@@ -78,12 +76,12 @@ const Header: React.FC = () => {
                             </li>
                         ))}
                         <li>
-                            <button
-                                onClick={() => setIsModalOpen(true)}
+                            <Link
+                                href={homeAsks.scan.href}
                                 className="text-black bg-primary hover:bg-primary-accent px-6 py-2 rounded-full transition-colors flex items-center justify-center whitespace-nowrap"
                             >
                                 Start Nu
-                            </button>
+                            </Link>
                         </li>
                         <li>
                             <AnimatedThemeToggler />
@@ -144,18 +142,18 @@ const Header: React.FC = () => {
                             </li>
                         ))}
                         <li>
-                            <button
-                                onClick={() => { setIsModalOpen(true); toggleMenu(); }}
+                            <Link
+                                href={homeAsks.scan.href}
+                                onClick={() => setIsOpen(false)}
                                 className="text-black bg-primary hover:bg-primary-accent px-5 py-2 rounded-full block w-fit"
                             >
                                 Start Nu
-                            </button>
+                            </Link>
                         </li>
                     </ul>
                 </div>
             </Transition>
 
-            {isModalOpen && <StartChoiceModalLazy isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />}
         </header>
     );
 };
