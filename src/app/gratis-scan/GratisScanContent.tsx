@@ -2,6 +2,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ConsentVideo from "@/components/ConsentVideo";
+import "@/components/Home.module.css";
 import { siteDetails } from '@/data/siteDetails';
 import { motion, AnimatePresence } from "framer-motion";
 import { BsGlobe, BsPerson, BsEnvelope, BsCheckCircleFill } from "react-icons/bs";
@@ -203,14 +204,14 @@ export default function GratisScanPage() {
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-[#171717] transition-colors duration-500">
 
-            <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+            <section className="pt-12 pb-20 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-xl mx-auto">
                     <div className="text-center mb-10">
-                        <h1 className="text-4xl font-heading font-extrabold text-gray-900 dark:text-white mb-4">
+                        <h1 id="scan-heading" className="text-4xl font-heading font-extrabold text-gray-900 dark:text-white mb-4">
                             Gratis AI & SEO Scan
                         </h1>
                         <p className="text-lg text-gray-600 dark:text-gray-300">
-                            Je krijgt een cijfer op vier onderdelen: SEO en vindbaarheid, conversie, AI-vindbaarheid en de lokale signalen op je pagina. Met de belangrijkste verbeterpunten, wat er al goed gaat, en één verbetering die je vandaag zelf kunt doorvoeren.
+                            Je krijgt een score op vier punten: hoe je salon gevonden wordt in Google en in AI-zoekdiensten, hoe makkelijk klanten kunnen boeken en of je plaats en bedrijfsgegevens duidelijk zijn. Je ziet wat goed gaat en wat je vandaag zelf kunt verbeteren.
                         </p>
                     </div>
 
