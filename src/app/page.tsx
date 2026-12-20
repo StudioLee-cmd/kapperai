@@ -75,7 +75,10 @@ export default function HomePage() {
             <Hero />
             <div className={styles.priceLine}>
                 <div>
-                    <p>Salonwebsite met chatbot <strong>vanaf €{ezidaPlan.price} {ezidaPlan.period}</strong>.</p>
+                    <p>
+                        Salonwebsite met chatbot <strong>vanaf €{ezidaPlan.price} {ezidaPlan.period}</strong>.
+                        {' '}<span className={styles.priceAddon}>AI-telefonist als betaalde uitbreiding.</span>
+                    </p>
                     <Link href="/tarieven">Bekijk de tarieven</Link>
                     <Link href={trialLink.url}>{trialLink.text}</Link>
                 </div>

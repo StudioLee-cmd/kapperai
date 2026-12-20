@@ -18,33 +18,6 @@
     --panel: #222738;
 }
 
-:global(body:has(#homepage-heading, #scan-heading, #free-trial-heading)) > :global(header) {
-    background: var(--background);
-    border-bottom: 1px solid var(--card-border);
-}
-
-:global(body:has(#homepage-heading, #scan-heading, #free-trial-heading)) > :global(header nav) {
-    align-items: center;
-    max-width: 1152px;
-    min-height: 64px;
-    padding: 8px 20px;
-    box-shadow: none;
-}
-
-:global(body:has(#homepage-heading, #scan-heading, #free-trial-heading)) > :global(header nav > a),
-:global(body:has(#homepage-heading, #scan-heading, #free-trial-heading)) > :global(header nav > ul) {
-    margin: 0;
-}
-
-:global(body:has(#homepage-heading, #scan-heading, #free-trial-heading)) > :global(header nav > a img) {
-    height: 68px;
-    margin-block: -10px;
-}
-
-:global(body:has(#scan-heading, #free-trial-heading)) > :global(header) {
-    position: sticky;
-}
-
 .hero {
     border-bottom: 1px solid var(--line);
 }
@@ -88,6 +61,25 @@
 
 .headline span {
     display: block;
+}
+
+.knipt {
+    position: relative;
+    isolation: isolate;
+    font-weight: inherit;
+    white-space: nowrap;
+}
+
+.knipt::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-inline: -1% 0;
+    bottom: .09em;
+    height: .10em;
+    background: var(--gold);
+    border-radius: 65% 35% 55% 40% / 50% 40% 60% 50%;
+    transform: rotate(-2deg);
 }
 
 .headline em,
@@ -175,6 +167,10 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 20px;
+}
+
+.priceAddon {
+    display: inline-block;
 }
 
 .priceLine a {
@@ -499,7 +495,7 @@
     }
 
     .priceLine {
-        padding-block: 10px;
+        padding-block: 7px;
         font-size: 1rem;
         line-height: 1.4;
     }
@@ -513,7 +509,7 @@
     }
 
     :global(#diensten).section {
-        padding-top: 20px;
+        padding-top: 8px;
     }
 
     .services {

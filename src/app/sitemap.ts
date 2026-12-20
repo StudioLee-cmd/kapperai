@@ -31,11 +31,16 @@ const STATIC_LASTMOD = new Date(`${STATIC_LASTMOD_FALLBACK}T00:00:00Z`)
 // ─── SITEMAP-LASTMOD:EIND
 
 // Content date from this preview, kept until the fleet's generated dates catch up.
-const HOMEPAGE_PREVIEW_DATE = '2026-12-20'
+const PREVIEW_LASTMOD_BY_ROUTE: Record<string, string> = {
+    '/': '2026-12-21',
+    '/gratis-scan': '2026-12-20',
+    '/voice-ai': '2026-12-21',
+}
+
 const staticLastmod = (route: string): Date => {
     const recorded = STATIC_LASTMOD_BY_ROUTE[route] ?? STATIC_LASTMOD_FALLBACK
-    const inPreview = route === '/' || route === '/gratis-scan'
-    const date = inPreview && recorded < HOMEPAGE_PREVIEW_DATE ? HOMEPAGE_PREVIEW_DATE : recorded
+    const preview = PREVIEW_LASTMOD_BY_ROUTE[route]
+    const date = preview && preview > recorded ? preview : recorded
     return new Date(`${date}T00:00:00Z`)
 }
 

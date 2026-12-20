@@ -22,7 +22,9 @@ export function AnimatedThemeToggler({
         return (
             <button
                 className={`w-10 h-10 rounded-full bg-gray-200 ${className}`}
-                aria-label="Toggle theme"
+                type="button"
+                disabled
+                aria-label="Weergave wijzigen"
             />
         );
     }
@@ -76,9 +78,10 @@ export function AnimatedThemeToggler({
 
     return (
         <button
+            type="button"
             onClick={toggleTheme}
             className={`relative w-10 h-10 rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 flex items-center justify-center transition-colors ${className}`}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={isDark ? "Schakel naar lichte modus" : "Schakel naar donkere modus"}
         >
             <AnimatePresence mode="wait">
                 {isDark ? (

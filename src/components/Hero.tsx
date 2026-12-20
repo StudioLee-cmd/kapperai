@@ -9,7 +9,7 @@ export default function Hero() {
             <div className={styles.heroInner}>
                 <div>
                     <h1 id="homepage-heading" className={styles.headline}>
-                        {heroDetails.heading} <span>KapperAI <em>{heroDetails.accent}</em></span>
+                        {heroDetails.headingLead}{' '}<b className={styles.knipt}>{heroDetails.headingAccent}</b>{' '}<span>KapperAI <em>{heroDetails.accent}</em></span>
                     </h1>
                     <p className={styles.lead}>{heroDetails.subheading}</p>
                     <div className={styles.actions}>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import React, { useState, useRef, useEffect } from 'react';
 import { Transition } from '@headlessui/react';
 import { HiOutlineXMark, HiBars3 } from 'react-icons/hi2';
@@ -11,8 +12,15 @@ import { AnimatedThemeToggler } from './ui/animated-theme-toggler';
 import { siteDetails } from '@/data/siteDetails';
 import { menuItems } from '@/data/menuItems';
 import { homeAsks } from '@/data/hero';
+import styles from './Header.module.css';
+
+const formRoutes = ['/gratis-scan', '/free-trial'];
+const compactRoutes = ['/', '/gratis-website', '/tarieven', ...formRoutes];
 
 const Header: React.FC = () => {
+    const pathname = usePathname();
+    const compact = compactRoutes.includes(pathname);
+    const inFlow = formRoutes.includes(pathname);
     const [isOpen, setIsOpen] = useState(false);
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const dropdownRef = useRef<HTMLLIElement>(null);
@@ -33,7 +41,7 @@ const Header: React.FC = () => {
     };
 
     return (
-        <header className="bg-transparent fixed top-0 left-0 right-0 z-50 mx-auto w-full pointer-events-none">
+        <header className={`fixed top-0 left-0 right-0 z-50 mx-auto w-full pointer-events-none ${compact ? styles.compact : ''} ${inFlow ? styles.inFlow : ''}`}>
             <Container className="!px-0">
                 <nav className="shadow-md md:shadow-none bg-transparent mx-auto flex justify-between items-start py-2 px-5 md:py-6">
                     {/* Logo */}
@@ -103,7 +111,7 @@ const Header: React.FC = () => {
                             ) : (
                                 <HiBars3 className="h-6 w-6" aria-hidden="true" />
                             )}
-                            <span className="sr-only">Toggle navigation</span>
+                            <span className="sr-only">{isOpen ? 'Menu sluiten' : 'Menu openen'}</span>
                         </button>
                     </div>
                 </nav>

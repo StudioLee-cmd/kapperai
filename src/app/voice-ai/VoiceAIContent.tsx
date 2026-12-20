@@ -17,6 +17,7 @@ import {
   BsXCircle,
   BsTelephoneX,
 } from "react-icons/bs";
+import { ezidaPlan } from "@/data/ezidaPlan";
 import { siteDetails } from "@/data/siteDetails";
 
 const niche = siteDetails.niche?.toLowerCase() || "bedrijven";
@@ -111,7 +112,7 @@ const faqs = [
   },
   {
     q: `Wat kost een Voice AI telefonist bij ${brand}?`,
-    a: `De Voice AI telefonist zit inbegrepen in ons maandelijkse pakket vanaf €79/maand. Geen opstartkosten, geen verborgen kosten. Bekijk onze tarieven voor alle details.`,
+    a: `De AI-telefonist is een betaalde uitbreiding op je salonwebsite met chatbot. Bekijk onze tarieven voor het websitepakket of vraag een beldemo aan om de mogelijkheden voor je salon te bespreken.`,
   },
   {
     q: "Werkt de Voice AI ook samen met de chatbot en andere automatiseringen?",
@@ -291,7 +292,7 @@ export default function VoiceAIContent() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-3">Wat krijg je?</h2>
           <p className="text-foreground-accent text-center mb-10 max-w-xl mx-auto">
-            Alles wat je nodig hebt om nooit meer een oproep te missen, inbegrepen in je pakket.
+            Dit kan de AI-telefonist voor je kapsalon doen.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, idx) => (
@@ -416,8 +417,8 @@ export default function VoiceAIContent() {
             <p className="text-sm text-gray-400 mb-4">Telefoonservice als losse add-on, alleen tijdens kantooruren</p>
             <div className="w-16 h-px bg-gray-600 mx-auto mb-4"></div>
             <p className="text-primary font-semibold text-lg">{brand}</p>
-            <p className="text-3xl md:text-4xl font-bold">€79/maand, alles inbegrepen</p>
-            <p className="text-sm text-gray-300 mt-2">Voice AI telefonist standaard inbegrepen. Inclusief strategie & consulting.</p>
+            <p className="text-3xl md:text-4xl font-bold">Salonwebsite vanaf €{ezidaPlan.price} {ezidaPlan.period}</p>
+            <p className="text-sm text-gray-300 mt-2">Chatbot inbegrepen. De AI-telefonist is een betaalde uitbreiding.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -449,11 +450,10 @@ export default function VoiceAIContent() {
               <h3 className="text-lg font-bold mb-4 mt-1">{brand}</h3>
               <ul className="space-y-3">
                 {[
-                  "€79 per maand, alles inbegrepen",
+                  `Salonwebsite met chatbot vanaf €${ezidaPlan.price} ${ezidaPlan.period}`,
                   "Live binnen 1-2 werkdagen",
-                  "Voice AI telefonist standaard inbegrepen",
+                  "AI-telefonist als betaalde uitbreiding",
                   "24/7 bereikbaar, ook buiten kantooruren",
-                  "Strategie & consulting inbegrepen",
                   "Gebouwd met de nieuwste AI-technologie",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm">

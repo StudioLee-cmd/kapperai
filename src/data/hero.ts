@@ -1,5 +1,6 @@
 export const heroDetails = {
-    heading: 'Jij knipt.',
+    headingLead: 'Jij',
+    headingAccent: 'knipt.',
     accent: 'neemt op.',
     subheading: 'Een AI-telefonist voor je kapsalon. Klanten kunnen bellen voor een afspraak terwijl jij aan het knippen bent.',
 };
