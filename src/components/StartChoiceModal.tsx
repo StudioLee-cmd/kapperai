@@ -78,9 +78,9 @@ const StartChoiceModal: React.FC<StartChoiceModalProps> = ({ isOpen, onClose }) 
                             </div>
                         </Link>
 
-                        {/* Option 2: Pricing / Free Trial */}
-                        <a
-                            href="/#pricing"
+                        {/* Option 2: Free Trial */}
+                        <Link
+                            href="/free-trial"
                             onClick={onClose}
                             className="flex items-start gap-4 p-5 border-2 border-primary bg-primary/5 dark:bg-primary/10 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-all group"
                         >
@@ -90,10 +90,10 @@ const StartChoiceModal: React.FC<StartChoiceModalProps> = ({ isOpen, onClose }) 
                                     14 Dagen Voor €1
                                 </h3>
                                 <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
-                                    Direct starten voor €1. Bekijk onze pakketten en kies wat bij je past.
+                                    Open het aanmeldformulier. Na 14 dagen beslis je of je doorgaat.
                                 </p>
                             </div>
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>

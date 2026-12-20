@@ -72,7 +72,7 @@ export default function HomePage() {
                 </ul>
             </section>
 
-            <section id="pricing" className={styles.offer} aria-labelledby="offer-heading">
+            <section className={styles.offer} aria-labelledby="offer-heading">
                 <div className={styles.section}>
                     <div>
                         <h2 id="offer-heading">Eerst zien hoe je nieuwe site eruitziet?</h2>
