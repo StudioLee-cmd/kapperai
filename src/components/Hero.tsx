@@ -9,7 +9,7 @@ export default function Hero() {
             <div className={styles.heroInner}>
                 <div>
                     <h1 id="homepage-heading" className={styles.headline}>
-                        {heroDetails.heading} <span>{heroDetails.accent}</span>
+                        {heroDetails.heading} <span>KapperAI <em>{heroDetails.accent}</em></span>
                     </h1>
                     <p className={styles.lead}>{heroDetails.subheading}</p>
                     <div className={styles.actions}>
@@ -21,6 +21,7 @@ export default function Hero() {
                         </Link>
                     </div>
                     <p className={styles.note}>Vul je naam, website en e-mailadres in. Je ontvangt het rapport per e-mail. De scan start geen proefperiode.</p>
+                    <p className={styles.byline}>Gemaakt door Tim van StudioLee.</p>
                 </div>
 
                 <figure className={styles.figure}>
@@ -31,10 +32,10 @@ export default function Hero() {
                             <div><strong>Inkomend gesprek</strong><small>Sanne belt de kapsalon</small></div>
                         </div>
                         <p className={styles.bubble}>Kan ik morgen om twee uur langskomen om te knippen?</p>
-                        <details className={styles.transcript}>
-                            <summary>Lees het antwoord</summary>
-                            <p><strong>KapperAI</strong> kijkt in de agenda. ‘Ja, er is plek. Ik zet je erin voor morgen om 14.00 uur.’</p>
-                        </details>
+                        <p className={styles.reply}>
+                            <strong>KapperAI</strong>
+                            Zeker, Sanne. Ik boek je voor morgen om 14.00 uur.
+                        </p>
                         <div className={styles.booking}>
                             <span className={styles.bookingIcon}><HiCheck aria-hidden="true" /></span>
                             <div><strong>Afspraak in de agenda</strong><small>Morgen · 14.00 · Knippen</small></div>

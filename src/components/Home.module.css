@@ -84,7 +84,14 @@
 
 .headline span {
     display: block;
+}
+
+.headline em {
+    font-family: var(--font-caveat), cursive;
+    font-style: normal;
+    letter-spacing: -.025em;
     color: var(--accent);
+    white-space: nowrap;
 }
 
 .lead {
@@ -142,6 +149,34 @@
     color: var(--quiet);
     font-size: .94rem;
     line-height: 1.4;
+}
+
+.byline {
+    margin-top: 10px;
+    color: var(--quiet);
+    font-size: .94rem;
+    font-weight: 650;
+}
+
+.priceLine {
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.priceLine > div {
+    width: min(1120px, calc(100% - 64px));
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 20px;
+}
+
+.priceLine a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .18em;
 }
 
 .figure {
@@ -221,24 +256,27 @@
     background: var(--sheet);
 }
 
-.transcript summary {
-    width: fit-content;
-    min-height: 36px;
-    padding: 7px 2px;
-    cursor: pointer;
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: .15em;
+.reply {
+    margin: 7px 0;
+    padding: 8px 10px;
+    border-radius: 10px 3px 10px 10px;
+    background: var(--accent);
+    color: var(--panel);
 }
 
-.transcript p {
-    margin: 0 0 8px;
-    color: var(--quiet);
+@media (prefers-reduced-motion: no-preference) {
+    .reply {
+        animation: call-reveal 260ms ease-out 1600ms both;
+    }
+
+    .booking {
+        animation: call-reveal 260ms ease-out 4200ms both;
+    }
 }
 
-.transcript strong {
-    display: inline;
+@keyframes call-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .booking {
@@ -376,19 +414,20 @@
     color: var(--accent);
 }
 
-.home :is(a, summary):focus-visible {
+.home a:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
 @media (max-width: 760px) {
     .heroInner,
-    .section {
+    .section,
+    .priceLine > div {
         width: calc(100% - 36px);
     }
 
     .heroInner {
-        padding-block: 88px 23px;
+        padding-block: 82px 16px;
         grid-template-columns: 1fr;
         gap: 16px;
     }
@@ -398,11 +437,26 @@
     }
 
     .lead {
-        margin-block: 14px;
+        margin-block: 11px;
     }
 
     .figure {
-        width: min(100%, 265px);
+        width: min(100%, 280px);
+    }
+
+    .phone {
+        font-size: .92rem;
+    }
+
+    .caption,
+    .byline {
+        line-height: 1.35;
+    }
+
+    .priceLine {
+        padding-block: 10px;
+        font-size: 1rem;
+        line-height: 1.4;
     }
 
     .note {
@@ -413,6 +467,10 @@
         padding-block: 28px;
     }
 
+    :global(#diensten).section {
+        padding-top: 20px;
+    }
+
     .services {
         grid-template-columns: 1fr;
     }
@@ -420,5 +478,30 @@
     .offer .section {
         flex-direction: column;
         align-items: start;
+    }
+}
+
+@media (min-width: 360px) and (max-width: 760px) {
+    .hero .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        align-items: stretch;
+    }
+
+    .hero .actions a {
+        width: 100%;
+        padding-inline: 8px;
+        gap: .4em;
+        font-size: .94rem;
+        line-height: 1.2;
+    }
+
+    .hero .actions svg {
+        flex-shrink: 0;
+    }
+
+    .hero .secondary svg {
+        display: none;
     }
 }

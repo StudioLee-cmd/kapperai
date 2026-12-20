@@ -2,6 +2,8 @@
 import { publicContacts } from "@/data/publicContacts";
 import { IMenuItem, ISocials } from "@/types";
 
+export const trialLink = { text: "14 dagen proberen voor €1", url: "/free-trial" };
+
 export const footerDetails: {
     subheading: string;
     services: IMenuItem[];
@@ -29,7 +31,7 @@ export const footerDetails: {
     general: [
         { text: "Tarieven", url: "/tarieven" },
         { text: "Gratis Scan", url: "/gratis-scan" },
-        { text: "14 Dagen Voor €1", url: "/free-trial" },
+        trialLink,
         { text: "Gratis Website", url: "/gratis-website" },
         { text: "Blog", url: "/blog" },
     ],
