@@ -448,9 +448,9 @@
     }
 
     .heroInner {
-        padding-block: 82px 16px;
+        padding-block: 82px 12px;
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 12px;
     }
 
     .headline {
@@ -462,11 +462,35 @@
     }
 
     .figure {
-        width: min(100%, 280px);
+        width: min(100%, 232px);
     }
 
     .phone {
+        padding: 18px 8px 8px;
+        border-width: 4px;
+        border-radius: 22px;
         font-size: .92rem;
+        line-height: 1.25;
+    }
+
+    .phone::before {
+        top: 5px;
+    }
+
+    .phoneIcon,
+    .bookingIcon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .bubble,
+    .reply {
+        margin-block: 6px;
+        padding: 5px 7px;
+    }
+
+    .booking {
+        padding: 5px;
     }
 
     .caption,
