@@ -1,84 +1,101 @@
-import React from "react";
-import EzidaPlanFrame from "@/components/EzidaPlanFrame";
-import Hero from "@/components/Hero";
-import Testimonials from "@/components/Testimonials";
-import Pricing from "@/components/Pricing/Pricing";
-import CreditPricing from "@/components/CreditPricing";
-import FAQ from "@/components/FAQ";
-import Logos from "@/components/Logos";
-import Benefits from "@/components/Benefits/Benefits";
-import Container from "@/components/Container";
-import Section from "@/components/Section";
-// BOUWSTEEN 8 — kop + subkop van het bewijs-blok komen uit dezelfde bron als de inhoud,
-// zodat ze nooit iets anders kunnen beweren dan wat eronder staat (src/data/testimonials.ts).
-import { proofBlock } from "@/data/testimonials";
-
-
-import CostComparison from "@/components/CostComparison/CostComparison";
-import FallingText from "@/components/FallingText";
-
-import USPPillars from "@/components/USPPillars";
-import SetupSupport from "@/components/SetupSupport";
-import HomeLatestBlogs from "@/components/HomeLatestBlogs";
-
 import type { Metadata } from 'next';
-
-import SiteSchema from "@/components/SiteSchema";
+import Link from 'next/link';
+import {
+    HiArrowRight,
+    HiOutlineChatBubbleLeftRight,
+    HiOutlineComputerDesktop,
+    HiOutlineMegaphone,
+    HiOutlinePhone,
+} from 'react-icons/hi2';
+import Hero from '@/components/Hero';
+import HomeLatestBlogs from '@/components/HomeLatestBlogs';
+import SiteSchema from '@/components/SiteSchema';
+import Testimonials from '@/components/Testimonials';
+import { ezidaPlan } from '@/data/ezidaPlan';
+import { homeAsks } from '@/data/hero';
+import { proofBlock } from '@/data/testimonials';
+import styles from '@/components/Home.module.css';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+    alternates: { canonical: '/' },
 };
 
+const services = [
+    {
+        title: 'AI-telefonist',
+        href: '/voice-ai',
+        description: 'Laat je salon opnemen en afspraken inplannen als je handen vol zijn.',
+        icon: HiOutlinePhone,
+    },
+    {
+        title: 'Chatbot voor je salon',
+        href: '/chatbot',
+        description: 'Geef klanten antwoord op vragen over openingstijden en behandelingen.',
+        icon: HiOutlineChatBubbleLeftRight,
+    },
+    {
+        title: 'Website voor je kapsalon',
+        href: '/gratis-website',
+        description: 'Laat je behandelingen zien en maak online boeken makkelijker.',
+        icon: HiOutlineComputerDesktop,
+    },
+    {
+        title: 'Salonautomatisering',
+        href: '/automatisering',
+        description: 'Regel herinneringen en houd contact met klanten na hun bezoek.',
+        icon: HiOutlineMegaphone,
+    },
+];
 
-const HomePage: React.FC = () => {
-  return (
-    <>
-      <SiteSchema />
-      <Hero />
-      <Logos />
-      <USPPillars />
-      <Container>
-        <Benefits />
+export default function HomePage() {
+    return (
+        <div className={styles.home}>
+            <SiteSchema />
+            <Hero />
+            <section id="diensten" className={styles.section} aria-labelledby="services-heading">
+                <h2 id="services-heading">Wat kan KapperAI voor je salon doen?</h2>
+                <div className={styles.services}>
+                    {services.map(({ title, href, description, icon: Icon }) => (
+                        <Link className={styles.service} key={href} href={href}>
+                            <Icon className={styles.serviceIcon} aria-hidden="true" />
+                            <div><h3>{title}</h3><p>{description}</p></div>
+                            <HiArrowRight className={styles.serviceArrow} aria-hidden="true" />
+                        </Link>
+                    ))}
+                </div>
+                <ul className={styles.moreServices}>
+                    <li><Link href="/seo">Lokale SEO</Link></li>
+                    <li><Link href="/reviews">Reviews</Link></li>
+                    <li><Link href="/review-pakket">Reviewpakket</Link></li>
+                    <li><Link href="/social-media">Social media</Link></li>
+                    <li><Link href="/crm">Klantbeheer</Link></li>
+                </ul>
+            </section>
 
-        <CostComparison />
+            <section id="pricing" className={styles.offer} aria-labelledby="offer-heading">
+                <div className={styles.section}>
+                    <div>
+                        <h2 id="offer-heading">Eerst zien hoe je nieuwe site eruitziet?</h2>
+                        <p>Vraag een gratis ontwerp aan voor je kapsalon. Het ontwerp is van jou. Wil je dat we je website laten draaien? Dat kan vanaf €{ezidaPlan.price} {ezidaPlan.period}.</p>
+                    </div>
+                    <div className={styles.actions}>
+                        <Link className={styles.primary} href={homeAsks.design.href}>
+                            {homeAsks.design.label} <HiArrowRight aria-hidden="true" />
+                        </Link>
+                        <Link className={styles.textLink} href="/tarieven">Bekijk de tarieven</Link>
+                    </div>
+                </div>
+            </section>
 
-        <SetupSupport />
+            {proofBlock.section && (
+                <section id="testimonials" className={styles.section}>
+                    <h2>{proofBlock.section.title}</h2>
+                    <p>{proofBlock.section.description}</p>
+                    <Testimonials />
+                </section>
+            )}
 
-      </Container>
-
-      {/* Full Width Pricing Section */}
-      <Section
-        id="pricing"
-        title="Tarieven"
-        description="Eerlijke, transparante prijzen. Geen verrassingen."
-      >
-        <EzidaPlanFrame />
-        <Pricing />
-        <Container>
-          <CreditPricing />
-        </Container>
-      </Section>
-
-      <Container>
-
-        {proofBlock.section && (
-          <Section
-            id="testimonials"
-            title={proofBlock.section.title}
-            description={proofBlock.section.description}
-          >
-            <Testimonials />
-          </Section>
-        )}
-
-        <FAQ />
-
-
-      </Container>
-      <FallingText />
-    <HomeLatestBlogs />
-    </>
-  );
-};
-
-export default HomePage;
+            <HomeLatestBlogs />
+        </div>
+    );
+}

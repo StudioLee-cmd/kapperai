@@ -57,10 +57,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: (route === '/tarieven' || route === '/gratis-website') ? 0.9 : 0.7,
     }))
 
-    // Homepage — gets a "fresh" signal whenever a new article is published
+    // The homepage changes when its own layout changes or its latest articles change.
+    const homeRedesign = new Date('2026-12-20T00:00:00Z')
     const home = [{
         url: `${baseUrl}/`,
-        lastModified: latestPostDate,
+        lastModified: latestPostDate > homeRedesign ? latestPostDate : homeRedesign,
         changeFrequency: 'daily' as const,
         priority: 1,
     }]
