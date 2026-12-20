@@ -11,7 +11,7 @@ interface AnimatedThemeTogglerProps {
 export function AnimatedThemeToggler({
     className = "",
 }: AnimatedThemeTogglerProps) {
-    const { theme, setTheme } = useTheme();
+    const { resolvedTheme, setTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
@@ -27,7 +27,7 @@ export function AnimatedThemeToggler({
         );
     }
 
-    const isDark = theme === "dark";
+    const isDark = resolvedTheme === "dark";
 
     const toggleTheme = async (event: React.MouseEvent<HTMLButtonElement>) => {
         const x = event.clientX;
