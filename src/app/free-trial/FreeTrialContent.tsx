@@ -5,6 +5,7 @@ import { publicContacts } from "@/data/publicContacts";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Container from '@/components/Container';
+import '@/components/Home.module.css';
 
 // ⚑ GEGENEREERD uit .agent/skills/dpa_generator/toestemming-aanmelding.json door
 // alpha1/scripts/patch_free_trial_consent_formulier.py — nooit met de hand bijwerken. Zou een zin
@@ -46,6 +47,8 @@ const NICHE_OPTIONS = [
     "Verhuizers",
     "Reparateurs (Telefoon)",
 ];
+
+const fieldClass = 'w-full px-4 py-3 border border-gray-500 rounded-lg bg-background text-foreground placeholder:text-foreground-accent focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none';
 
 const FreeTrialPage = () => {
     const router = useRouter();
@@ -130,25 +133,25 @@ const FreeTrialPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8">
             <Container>
                 <div className="max-w-md mx-auto">
                     {/* Header */}
                     <div className="text-center mb-8">
-                        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+                        <h1 id="free-trial-heading" className="text-3xl md:text-4xl font-bold text-foreground mb-3">
                             14 Dagen Proberen Voor €1
                         </h1>
-                        <p className="text-gray-600 text-lg">
+                        <p className="text-foreground-accent text-lg">
                             14 dagen volledige toegang voor €1. Daarna pas beslissen.
                         </p>
                     </div>
 
                     {/* Form Card */}
-                    <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                    <div className="bg-[var(--card-background)] rounded-2xl shadow-xl p-8 border border-[var(--card-border)]">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             {/* Email Field */}
                             <div>
-                                <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+                                <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">
                                     E-mailadres <span className="text-red-500">*</span>
                                 </label>
                                 <input
@@ -158,7 +161,7 @@ const FreeTrialPage = () => {
                                     required
                                     value={formData.email}
                                     onChange={handleChange}
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none text-gray-900"
+                                    className={fieldClass}
                                     placeholder="jouw@email.nl"
                                     disabled={isLoading}
                                 />
@@ -166,7 +169,7 @@ const FreeTrialPage = () => {
 
                             {/* Business Name Field */}
                             <div>
-                                <label htmlFor="businessName" className="block text-sm font-semibold text-gray-700 mb-2">
+                                <label htmlFor="businessName" className="block text-sm font-semibold text-foreground mb-2">
                                     Bedrijfsnaam <span className="text-red-500">*</span>
                                 </label>
                                 <input
@@ -176,7 +179,7 @@ const FreeTrialPage = () => {
                                     required
                                     value={formData.businessName}
                                     onChange={handleChange}
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none text-gray-900"
+                                    className={fieldClass}
                                     placeholder="Jouw Bedrijfsnaam"
                                     disabled={isLoading}
                                 />
@@ -184,7 +187,7 @@ const FreeTrialPage = () => {
 
                             {/* Niche Dropdown */}
                             <div>
-                                <label htmlFor="niche" className="block text-sm font-semibold text-gray-700 mb-2">
+                                <label htmlFor="niche" className="block text-sm font-semibold text-foreground mb-2">
                                     Niche <span className="text-red-500">*</span>
                                 </label>
                                 <select
@@ -193,14 +196,7 @@ const FreeTrialPage = () => {
                                     required
                                     value={formData.niche}
                                     onChange={handleChange}
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none text-gray-900 bg-white appearance-none cursor-pointer"
-                                    style={{
-                                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
-                                        backgroundRepeat: 'no-repeat',
-                                        backgroundPosition: 'right 0.75rem center',
-                                        backgroundSize: '1.5em 1.5em',
-                                        paddingRight: '2.5rem',
-                                    }}
+                                    className={`${fieldClass} cursor-pointer`}
                                     disabled={isLoading}
                                 >
                                     <option value="">Selecteer je branche...</option>
@@ -215,9 +211,9 @@ const FreeTrialPage = () => {
                             {/* AI-Act art. 50 — de informeer-plicht op het aanmeld-moment.
                                 Een MEDEDELING, geen toestemming: daarom geen vinkje. De tekst komt
                                 uit de standaard hierboven, nooit met de hand. */}
-                            <p className="text-sm text-gray-600">
-                                <strong className="text-gray-800">{CONSENT_AI_KOP}</strong> {CONSENT_AI_TEKST}{' '}
-                                <a href={CONSENT_AI_HREF} className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">{CONSENT_AI_LINK}</a>.
+                            <p className="text-sm text-foreground-accent">
+                                <strong className="text-foreground">{CONSENT_AI_KOP}</strong> {CONSENT_AI_TEKST}{' '}
+                                <a href={CONSENT_AI_HREF} className="text-blue-700 dark:text-blue-300 underline" target="_blank" rel="noopener noreferrer">{CONSENT_AI_LINK}</a>.
                             </p>
 
                             {/* Toestemming — gegevens (verplicht) + promotie (vrij) */}
@@ -234,7 +230,7 @@ const FreeTrialPage = () => {
                                         disabled={isLoading}
                                     />
                                 </div>
-                                <label htmlFor="consent_account" className="ml-3 text-sm text-gray-700">
+                                <label htmlFor="consent_account" className="ml-3 text-sm text-foreground">
                                     {CONSENT_ACCOUNT_TEKST} <span className="text-red-500">*</span>
                                 </label>
                             </div>
@@ -254,7 +250,7 @@ const FreeTrialPage = () => {
                                         disabled={isLoading}
                                     />
                                 </div>
-                                <label htmlFor="consent_promotie" className="ml-3 text-sm text-gray-500">
+                                <label htmlFor="consent_promotie" className="ml-3 text-sm text-foreground-accent">
                                     {CONSENT_PROMOTIE_TEKST}
                                 </label>
                             </div>
@@ -287,8 +283,8 @@ const FreeTrialPage = () => {
                         </form>
 
                         {/* Trust Badges */}
-                        <div className="mt-6 pt-6 border-t border-gray-100">
-                            <div className="flex items-center justify-center space-x-6 text-sm text-gray-500">
+                        <div className="mt-6 pt-6 border-t border-[var(--card-border)]">
+                            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-foreground-accent">
                                 <div className="flex items-center">
                                     <svg className="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
                                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
@@ -306,9 +302,9 @@ const FreeTrialPage = () => {
                     </div>
 
                     {/* Footer Note */}
-                    <p className="text-center text-sm text-gray-500 mt-6">
+                    <p className="text-center text-sm text-foreground-accent mt-6">
                         Heb je vragen? Neem contact met ons op via{' '}
-                        <a href={("mailto:" + publicContacts.primary.email)} className="text-blue-600 hover:text-blue-700 font-medium">
+                        <a href={("mailto:" + publicContacts.primary.email)} className="text-blue-700 dark:text-blue-300 underline font-medium">
                             {publicContacts.primary.email}
                         </a>
                     </p>
