@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Header from "@/components/Header";
 import ConsentVideo from "@/components/ConsentVideo";
 import { siteDetails } from '@/data/siteDetails';
 import { motion, AnimatePresence } from "framer-motion";
@@ -64,12 +63,13 @@ const ScanForm = ({ onStartScan }: { onStartScan: (data: any) => void }) => {
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Naam <span className="text-red-500">*</span></label>
+                <label htmlFor="scan-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Naam <span className="text-red-500">*</span></label>
                 <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <BsPerson className="text-gray-400" />
                     </div>
                     <input
+                        id="scan-name"
                         type="text"
                         required
                         placeholder="Hoe wil je genoemd worden?"
@@ -81,12 +81,14 @@ const ScanForm = ({ onStartScan }: { onStartScan: (data: any) => void }) => {
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Website URL <span className="text-red-500">*</span></label>
+                <label htmlFor="scan-website" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Website URL <span className="text-red-500">*</span></label>
                 <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <BsGlobe className="text-gray-400" />
                     </div>
                     <input
+                        aria-describedby="scan-website-help"
+                        id="scan-website"
                         type="url"
                         required
                         placeholder="https://jouwwebsite.nl"
@@ -95,18 +97,20 @@ const ScanForm = ({ onStartScan }: { onStartScan: (data: any) => void }) => {
                         className="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl focus:ring-blue-500 focus:border-blue-500 transition-colors"
                     />
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    *Controleer of dit de juiste website is voor de analyse.
+                <p id="scan-website-help" className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                    Vul het adres in dat klanten gebruiken om je website te openen.
                 </p>
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">E-mail <span className="text-red-500">*</span></label>
+                <label htmlFor="scan-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">E-mail <span className="text-red-500">*</span></label>
                 <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <BsEnvelope className="text-gray-400" />
                     </div>
                     <input
+                        aria-describedby="scan-email-help"
+                        id="scan-email"
                         type="email"
                         required
                         placeholder="jouw@email.nl"
@@ -115,13 +119,17 @@ const ScanForm = ({ onStartScan }: { onStartScan: (data: any) => void }) => {
                         className="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl focus:ring-blue-500 focus:border-blue-500 transition-colors"
                     />
                 </div>
+                <p id="scan-email-help" className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                    Op dit adres ontvang je het rapport. Tips en aanbiedingen krijg je alleen als je dat verderop aanvinkt.
+                </p>
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Waar loop je nu tegenaan?
+                <label htmlFor="scan-question" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Waar loop je nu tegenaan? (optioneel)
                 </label>
                 <textarea
+                    id="scan-question"
                     rows={3}
                     placeholder="Ik heb te weinig tijd voor..."
                     value={struggles}
@@ -193,13 +201,12 @@ export default function GratisScanPage() {
     };
 
     return (
-        <main className="min-h-screen bg-gray-50 dark:bg-[#171717] transition-colors duration-500">
-            <Header />
+        <div className="min-h-screen bg-gray-50 dark:bg-[#171717] transition-colors duration-500">
 
             <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-xl mx-auto">
                     <div className="text-center mb-10">
-                        <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
+                        <h1 className="text-4xl font-heading font-extrabold text-gray-900 dark:text-white mb-4">
                             Gratis AI & SEO Scan
                         </h1>
                         <p className="text-lg text-gray-600 dark:text-gray-300">
@@ -265,6 +272,6 @@ export default function GratisScanPage() {
                 )}
             </AnimatePresence>
 
-        </main >
+        </div>
     );
 }
