@@ -20,7 +20,7 @@ export default function Hero() {
                             <HiOutlinePhone aria-hidden="true" /> {homeAsks.demo.label}
                         </Link>
                     </div>
-                    <p className={styles.note}>De scan laat zien hoe je salon online gevonden wordt en hoe makkelijk klanten kunnen boeken.</p>
+                    <p className={styles.note}>Vul je naam, website en e-mailadres in voor tips over vindbaarheid en online boeken. De scan start geen proefperiode.</p>
                 </div>
 
                 <figure className={styles.figure}>
