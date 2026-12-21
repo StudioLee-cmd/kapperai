@@ -35,6 +35,8 @@ const PREVIEW_LASTMOD_BY_ROUTE: Record<string, string> = {
     '/': '2026-12-21',
     '/gratis-scan': '2026-12-20',
     '/voice-ai': '2026-12-21',
+    '/gratis-website': '2026-12-21',
+    '/free-trial': '2026-12-21',
 }
 
 const staticLastmod = (route: string): Date => {

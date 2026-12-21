@@ -1,23 +1,16 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import Link from 'next/link';
-import {
-    HiArrowRight,
-    HiOutlineChatBubbleLeftRight,
-    HiOutlineComputerDesktop,
-    HiOutlineMegaphone,
-    HiOutlinePhone,
-} from 'react-icons/hi2';
+import { HiArrowRight, HiOutlinePhone, HiOutlineChatBubbleLeftRight, HiOutlineCalendarDays, HiOutlineBellAlert, HiOutlineGlobeAlt } from 'react-icons/hi2';
 import Hero from '@/components/Hero';
 import HomeLatestBlogs from '@/components/HomeLatestBlogs';
 import SiteSchema from '@/components/SiteSchema';
 import Testimonials from '@/components/Testimonials';
-import { ezidaPlan } from '@/data/ezidaPlan';
-import { trialLink } from '@/data/footer';
+import HomeScreen from '@/components/HomeScreen';
 import { homeAsks } from '@/data/hero';
 import { proofBlock } from '@/data/testimonials';
 import styles from '@/components/Home.module.css';
 
-const description = 'Jij knipt. KapperAI neemt op en plant afspraken voor je kapsalon. Bekijk een voorbeeldgesprek of vraag de gratis AI & SEO-scan voor je website aan.';
+const description = 'KapperAI maakt salonwebsites met chatbot. Bekijk echte ontwerpvoorbeelden, zie hoe de optionele AI-telefonist afspraken plant en doe de gratis AI & SEO-scan.';
 
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
     const { openGraph, twitter } = await parent;
@@ -41,80 +34,102 @@ export async function generateMetadata(_: unknown, parent: ResolvingMetadata): P
     };
 }
 
-const services = [
+const steps = [
     {
-        title: 'AI-telefonist',
-        href: '/voice-ai',
-        description: 'Laat je salon opnemen en afspraken inplannen als je handen vol zijn.',
-        icon: HiOutlinePhone,
+        title: 'Bekijk waar je salon online kansen mist',
+        description: 'Vul je naam, website en e-mailadres in. Je ontvangt je score en de belangrijkste verbeterpunten in je inbox.',
+        action: homeAsks.scan,
+        name: 'scan',
+        caption: 'Het aanvraagformulier voor je gratis scan',
     },
     {
-        title: 'Chatbot voor je salon',
-        href: '/chatbot',
-        description: 'Geef klanten antwoord op vragen over openingstijden en behandelingen.',
-        icon: HiOutlineChatBubbleLeftRight,
+        title: 'Probeer de AI-telefonist',
+        description: 'Laat je e-mailadres achter voor de demo. Daarna kies je zelf of je een gesprek plant.',
+        action: homeAsks.demo,
+        name: 'demo',
+        caption: 'Het eerste scherm van de demo-aanvraag',
     },
     {
-        title: 'Website voor je kapsalon',
-        href: '/gratis-website',
-        description: 'Laat je behandelingen zien en maak online boeken makkelijker.',
-        icon: HiOutlineComputerDesktop,
+        title: 'Bekijk een ontwerp op jouw naam',
+        description: 'Kies een website en vul je bedrijfsnaam en plaats in. Het ontwerpbestand krijg je gratis mee.',
+        action: homeAsks.design,
+        name: 'chooser',
+        caption: 'De ontwerpkeuze van KapperAI',
     },
-    {
-        title: 'Salonautomatisering',
-        href: '/automatisering',
-        description: 'Regel herinneringen en houd contact met klanten na hun bezoek.',
-        icon: HiOutlineMegaphone,
-    },
-];
+] as const;
 
 export default function HomePage() {
     return (
         <div className={styles.home}>
             <SiteSchema />
             <Hero />
-            <div className={styles.priceLine}>
-                <div>
-                    <p>
-                        Salonwebsite met chatbot <strong>vanaf €{ezidaPlan.price} {ezidaPlan.period}</strong>.
-                        {' '}<span className={styles.priceAddon}>AI-telefonist als betaalde uitbreiding.</span>
-                    </p>
-                    <Link href="/tarieven">Bekijk de tarieven</Link>
-                    <Link href={trialLink.url}>{trialLink.text}</Link>
-                </div>
-            </div>
             <section id="diensten" className={styles.section} aria-labelledby="services-heading">
-                <h2 id="services-heading">Wat kan KapperAI voor je salon doen?</h2>
-                <div className={styles.services}>
-                    {services.map(({ title, href, description, icon: Icon }) => (
-                        <Link className={styles.service} key={href} href={href}>
-                            <Icon className={styles.serviceIcon} aria-hidden="true" />
-                            <div><h3>{title}</h3><p>{description}</p></div>
-                            <HiArrowRight className={styles.serviceArrow} aria-hidden="true" />
-                        </Link>
+                <h2 id="services-heading">Waar wil je mee beginnen?</h2>
+                <div className={styles.steps}>
+                    {steps.map(({ title, description, action, name, caption }, index) => (
+                        <details key={name} name="kapperai-start" open={index === 0}>
+                            <summary>
+                                <span className={styles.stepNumber} aria-hidden="true">0{index + 1}</span>
+                                {title}
+                            </summary>
+                            <div className={styles.stepBody}>
+                                <p>{description}</p>
+                                <Link className={styles.textLink} href={action.href}>
+                                    {action.label} <HiArrowRight aria-hidden="true" />
+                                </Link>
+                                <HomeScreen name={name} caption={caption} />
+                            </div>
+                        </details>
                     ))}
                 </div>
-                <ul className={styles.moreServices}>
-                    <li><Link href="/seo">Lokale SEO</Link></li>
-                    <li><Link href="/reviews">Reviews</Link></li>
-                    <li><Link href="/review-pakket">Reviewpakket</Link></li>
-                    <li><Link href="/social-media">Social media</Link></li>
-                    <li><Link href="/crm">Klantbeheer</Link></li>
-                </ul>
             </section>
 
             <section className={styles.offer} aria-labelledby="offer-heading">
                 <div className={styles.section}>
-                    <div>
+                    <HomeScreen name="licht" caption="Voorbeeldwebsite · Licht" />
+                    <div className={styles.featureCopy}>
                         <h2 id="offer-heading">Eerst zien hoe <em>je nieuwe site</em> eruitziet?</h2>
-                        <p>Vraag een gratis ontwerp aan voor je kapsalon. Het ontwerp is van jou.</p>
-                    </div>
-                    <div className={styles.actions}>
+                        <p>Laat je behandelingen zien en maak online boeken makkelijker. Kies een ontwerp en bekijk het met de naam van jouw salon.</p>
                         <Link className={styles.primary} href={homeAsks.design.href}>
                             {homeAsks.design.label} <HiArrowRight aria-hidden="true" />
                         </Link>
                     </div>
                 </div>
+            </section>
+
+            <section className={styles.section} aria-labelledby="flow-heading">
+                <h2 id="flow-heading">Van klantvraag tot kappersstoel</h2>
+                <div className={styles.flow}>
+                    <div className={styles.flowEntry}>
+                        <Link href="/chatbot">
+                            <HiOutlineChatBubbleLeftRight aria-hidden="true" />
+                            <span><strong>Op je website</strong><small>Klanten vinden informatie en kunnen online boeken.</small></span>
+                        </Link>
+                        <Link href="/voice-ai">
+                            <HiOutlinePhone aria-hidden="true" />
+                            <span><strong>Aan de telefoon</strong><small>Je AI-telefonist kan boeken.</small></span>
+                        </Link>
+                    </div>
+                    <span className={styles.flowConnector} aria-hidden="true" />
+                    <div className={styles.flowAgenda}>
+                        <HiOutlineCalendarDays aria-hidden="true" />
+                        <strong>Afspraak in je agenda</strong>
+                        <small>Jij ziet wie er in je stoel zit.</small>
+                    </div>
+                    <span className={styles.flowConnector} aria-hidden="true" />
+                    <Link href="/automatisering" className={styles.flowReminder}>
+                        <HiOutlineBellAlert aria-hidden="true" />
+                        <span><strong>Vóór het bezoek</strong><small>Stuur automatisch een herinnering.</small></span>
+                    </Link>
+                </div>
+                <ul className={styles.moreServices}>
+                    <li><Link href="/seo"><HiOutlineGlobeAlt aria-hidden="true" /> Lokale SEO</Link></li>
+                    <li><Link href="/reviews">Reviews</Link></li>
+                    <li><Link href="/review-pakket">Reviewpakket</Link></li>
+                    <li><Link href="/social-media">Social media</Link></li>
+                    <li><Link href="/crm">Klantbeheer</Link></li>
+                </ul>
+                <p className={styles.byline}>Gemaakt door Tim van StudioLee.</p>
             </section>
 
             {proofBlock.section && (

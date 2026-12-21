@@ -1,8 +1,5 @@
 export const heroDetails = {
-    headingLead: 'Jij',
-    headingAccent: 'knipt.',
-    accent: 'neemt op.',
-    subheading: 'Een AI-telefonist voor je kapsalon. Klanten kunnen bellen voor een afspraak terwijl jij aan het knippen bent.',
+    subheading: 'Een website met chatbot voor je kapsalon. Wil je ook telefoontjes laten beantwoorden terwijl je knipt? Dan kun je de AI-telefonist toevoegen.',
 };
 
 // Volgorde en labels uit de bezoekersvragen in clusters/seo/sites/kapperai.json.
