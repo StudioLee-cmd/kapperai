@@ -14,7 +14,7 @@ import { menuItems } from '@/data/menuItems';
 import { homeAsks } from '@/data/hero';
 import styles from './Header.module.css';
 
-const formRoutes = ['/gratis-scan', '/free-trial'];
+const formRoutes = ['/gratis-scan', '/demo', '/free-trial'];
 const compactRoutes = ['/', '/gratis-website', '/tarieven', ...formRoutes];
 
 const Header: React.FC = () => {

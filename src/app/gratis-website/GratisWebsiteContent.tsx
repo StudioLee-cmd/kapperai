@@ -114,12 +114,12 @@ export default function GratisWebsiteContent({ looks }: { looks: FunnelLook[] })
       <section className="pt-10 md:pt-14 px-4">
         <div className="max-w-3xl mx-auto text-center">
           <motion.span
-            className="inline-flex items-center gap-2 bg-primary/15 text-primary text-sm font-bold px-4 py-1.5 rounded-full mb-5 sl-reveal"
+            className="inline-flex items-center gap-2 bg-primary/15 text-foreground text-sm font-bold px-4 py-1.5 rounded-full mb-5 sl-reveal"
           >
             <BsStars /> Het ontwerp is gratis en het bestand is van jou
           </motion.span>
           <motion.h1
-            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-5 !leading-tight sl-reveal sl-reveal-1"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold [font-family:var(--font-outfit)] mb-5 !leading-tight sl-reveal sl-reveal-1"
           >
             Kies het ontwerp voor jouw {nicheSingular}. Met jouw naam erin.
           </motion.h1>

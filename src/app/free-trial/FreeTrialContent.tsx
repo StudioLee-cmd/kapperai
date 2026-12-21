@@ -139,8 +139,8 @@ const FreeTrialPage = () => {
                 <div className="max-w-md mx-auto">
                     {/* Header */}
                     <div className="text-center mb-8">
-                        <h1 id="free-trial-heading" className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-                            14 Dagen Proberen Voor €1
+                        <h1 id="free-trial-heading" className="text-3xl md:text-4xl font-bold [font-family:var(--font-outfit)] text-foreground mb-3">
+                            14 dagen proberen voor €1
                         </h1>
                         <p className="text-foreground-accent text-lg">
                             14 dagen volledige toegang voor €1. Daarna pas beslissen.
