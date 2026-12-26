@@ -18,6 +18,7 @@ import {
   BsTelephoneX,
 } from "react-icons/bs";
 import { siteDetails } from "@/data/siteDetails";
+import AiLabel from '@/components/AiLabel';
 
 const niche = siteDetails.niche?.toLowerCase() || "bedrijven";
 const nicheSingular = niche.endsWith("s") ? niche.slice(0, -1) : niche;
@@ -168,13 +169,14 @@ export default function VoiceAIContent() {
         >
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-2xl">
             <Image
-              src="/images/services/voice-ai-hero.jpg"
+              src="/images/services/voice-ai-hero.jpg" aria-describedby="ai-beeld-voice-ai-hero"
               alt={`Voice AI telefonist neemt op voor een ${nicheSingular} aan de receptie van een premium kapsalon`}
               fill
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 1024px"
             />
+            <AiLabel id="ai-beeld-voice-ai-hero" />
           </div>
         </motion.div>
       </section>
@@ -272,12 +274,13 @@ export default function VoiceAIContent() {
           >
             <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl">
               <Image
-                src="/images/services/voice-ai-workflow.jpg"
+                src="/images/services/voice-ai-workflow.jpg" aria-describedby="ai-beeld-voice-ai-workflow"
                 alt="Kapsalon eigenaar focust op de klant terwijl de Voice AI telefonist een binnenkomend gesprek opneemt"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 1024px"
               />
+              <AiLabel id="ai-beeld-voice-ai-workflow" />
             </div>
             <p className="text-center text-sm text-foreground-accent mt-3 max-w-2xl mx-auto">
               Terwijl jij geconcentreerd met een klant bezig bent, neemt de AI elke oproep professioneel op.
@@ -356,12 +359,13 @@ export default function VoiceAIContent() {
             className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl"
           >
             <Image
-              src="/images/services/voice-ai-section.jpg"
+              src="/images/services/voice-ai-section.jpg" aria-describedby="ai-beeld-voice-ai-section"
               alt={`Gespreksamenvatting van de Voice AI telefonist op de receptie van een ${nicheSingular}`}
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
+            <AiLabel id="ai-beeld-voice-ai-section" />
           </motion.div>
         </div>
       </section>
