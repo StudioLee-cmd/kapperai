@@ -23,6 +23,7 @@ import {
   BsGraphUp,
   BsBriefcase,
 } from "react-icons/bs";
+import { heroDetails } from "@/data/hero";
 import { siteDetails } from "@/data/siteDetails";
 import AiLabel from '@/components/AiLabel';
 
@@ -144,7 +145,7 @@ const faqs = [
   },
   {
     q: "Kan ik dit combineren met de Voice AI, chatbot en CRM?",
-    a: "Ja, en dat is sterk aanbevolen. Voice AI vangt nieuwe klanten op via de telefoon, de chatbot via de website, de workflow automatisering pakt vanaf dat moment over (bevestiging, herinneringen, opvolging, reviews). Het CRM bewaart alles in één klantenbestand. Samen vormen ze één gesloten lus van eerste contact tot herhaalbezoek.",
+    a: `Ja. De chatbot vangt vragen op via je website. ${heroDetails.phoneOffer} Zodra de klant boekt, volgen de bevestiging en herinnering. Na het bezoek kun je een review vragen. Het CRM bewaart de gegevens bij de klant.`,
   },
 ];
 

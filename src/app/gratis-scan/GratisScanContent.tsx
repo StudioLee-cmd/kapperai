@@ -1,5 +1,7 @@
 "use client";
 import React, { useState, useEffect, Suspense } from 'react';
+import Link from 'next/link';
+import { homeAsks } from '@/data/hero';
 import { useSearchParams } from 'next/navigation';
 import ConsentVideo from "@/components/ConsentVideo";
 import "@/components/Home.module.css";
@@ -99,7 +101,8 @@ const ScanForm = ({ onStartScan }: { onStartScan: (data: any) => void }) => {
                     />
                 </div>
                 <p id="scan-website-help" className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                    Vul het adres in dat klanten gebruiken om je website te openen.
+                    Vul het adres in dat klanten gebruiken om je website te openen. Nog geen website?{' '}
+                    <Link href={homeAsks.design.href} className="underline">{homeAsks.design.label}</Link>.
                 </p>
             </div>
 

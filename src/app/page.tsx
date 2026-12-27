@@ -1,7 +1,10 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import Link from 'next/link';
 import { HiArrowRight, HiOutlinePhone, HiOutlineChatBubbleLeftRight, HiOutlineCalendarDays, HiOutlineBellAlert, HiOutlineGlobeAlt } from 'react-icons/hi2';
+import Image from 'next/image';
 import Hero from '@/components/Hero';
+import EzidaPlanFrame from '@/components/EzidaPlanFrame';
+import { salonQuestions } from '@/data/salonQuestions';
 import HomeLatestBlogs from '@/components/HomeLatestBlogs';
 import SiteSchema from '@/components/SiteSchema';
 import Testimonials from '@/components/Testimonials';
@@ -101,12 +104,13 @@ export default function HomePage() {
                 <h2 id="flow-heading">Van klantvraag tot kappersstoel</h2>
                 <figure className={styles.flow} data-explains="flow"
                     data-gets="Je ziet de afspraak in je agenda en je klant krijgt een herinnering.">
-                    <figcaption>Voorbeeldafspraak van {bookingExample.customer}</figcaption>
+                    <figcaption>Voorbeeldafspraak van {bookingExample.customer} bij Salon Lok</figcaption>
                     <div className={styles.flowEntry} data-step="1">
                         <Link href="/chatbot">
                             <strong><HiOutlineChatBubbleLeftRight aria-hidden="true" /> Chatbot op je website</strong>
-                            <span className={styles.bubble}>{bookingExample.request}</span>
-                            <span className={styles.reply}>Ja, {bookingExample.customer}. Je staat voor morgen om {bookingExample.time} uur in de agenda.</span>
+                            <Image className={styles.capture} src="/images/home/salon-chat.webp"
+                                width={616} height={338} unoptimized
+                                alt={`${bookingExample.request} Ja, ${bookingExample.customer}. Je staat voor morgen om ${bookingExample.time} uur in de agenda.`} />
                         </Link>
                         <Link href="/voice-ai">
                             <strong><HiOutlinePhone aria-hidden="true" /> Of via de AI-telefonist</strong>
@@ -117,19 +121,13 @@ export default function HomePage() {
                     <span className={styles.flowConnector} aria-hidden="true" />
                     <div className={styles.flowAgenda} data-step="2">
                         <strong><HiOutlineCalendarDays aria-hidden="true" /> Je agenda · Morgen</strong>
-                        <div className={styles.slot}>
-                            <time dateTime="14:00">{bookingExample.time}</time>
-                            <div className={styles.booking}>
-                                <span><b>{bookingExample.customer}</b><br />{bookingExample.service}</span>
-                            </div>
-                        </div>
-                        <div className={styles.slot}>
-                            <time dateTime="14:30">14.30</time>
-                        </div>
+                        <Image className={styles.capture} src="/images/home/salon-agenda.webp"
+                            width={648} height={216} unoptimized
+                            alt={`Planning van Mila: ${bookingExample.time} ${bookingExample.service}, ${bookingExample.customer}.`} />
                     </div>
                     <span className={styles.flowConnector} aria-hidden="true" />
                     <Link href="/automatisering" className={styles.flowReminder} data-step="3">
-                        <strong><HiOutlineBellAlert aria-hidden="true" /> Herinnering via WhatsApp</strong>
+                        <strong><HiOutlineBellAlert aria-hidden="true" /> Voorbeeld van een WhatsApp-herinnering</strong>
                         <span className={styles.bubble}>
                             Hoi {bookingExample.customer}, morgen om {bookingExample.time} uur verwachten we je voor een knipbeurt.
                             Tot dan! Even verzetten? App ons gerust.
@@ -146,6 +144,20 @@ export default function HomePage() {
                 </ul>
                 <p className={styles.byline}>Gemaakt door Tim van StudioLee.</p>
             </section>
+
+            <section className={styles.section} aria-labelledby="questions-heading">
+                <h2 id="questions-heading">Veelgestelde vragen</h2>
+                <div className={styles.questions}>
+                    {salonQuestions.map(({ question, answer }) => (
+                        <details key={question}>
+                            <summary>{question}</summary>
+                            <p>{answer}</p>
+                        </details>
+                    ))}
+                </div>
+            </section>
+
+            <EzidaPlanFrame />
 
             {proofBlock.section && (
                 <section id="testimonials" className={styles.section}>

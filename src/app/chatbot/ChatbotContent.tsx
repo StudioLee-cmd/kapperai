@@ -17,6 +17,7 @@ import {
   BsQuestionCircle,
   BsXCircle,
 } from "react-icons/bs";
+import { heroDetails } from "@/data/hero";
 import { siteDetails } from "@/data/siteDetails";
 import AiLabel from '@/components/AiLabel';
 
@@ -116,7 +117,7 @@ const faqs = [
   },
   {
     q: "Werkt de chatbot ook samen met andere automatiseringen?",
-    a: `Ja. De chatbot is onderdeel van het complete platform: koppel hem aan onze Voice AI telefonist, Workflow automatisering en CRM voor één gestroomlijnde klantbeleving. Eén systeem, één maandbedrag.`,
+    a: `Ja. Je kunt de chat koppelen aan de planning en je klantgegevens. Wil je ook telefoontjes laten beantwoorden? ${heroDetails.phoneOffer}`,
   },
 ];
 
@@ -420,8 +421,8 @@ export default function ChatbotContent() {
             <p className="text-sm text-gray-400 mb-4">Chatbot als losse add-on, beperkte support, strategie apart betaald</p>
             <div className="w-16 h-px bg-gray-600 mx-auto mb-4"></div>
             <p className="text-primary font-semibold text-lg">{brand}</p>
-            <p className="text-3xl md:text-4xl font-bold">€79/maand, alles inbegrepen</p>
-            <p className="text-sm text-gray-300 mt-2">AI chatbot standaard inbegrepen. Inclusief strategie & consulting.</p>
+            <p className="text-3xl md:text-4xl font-bold">€79/maand voor je salonwebsite met chatbot</p>
+            <p className="text-sm text-gray-300 mt-2">AI-chatbot inbegrepen. {heroDetails.phoneOffer}</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -453,7 +454,7 @@ export default function ChatbotContent() {
               <h3 className="text-lg font-bold mb-4 mt-1">{brand}</h3>
               <ul className="space-y-3">
                 {[
-                  "€79 per maand, alles inbegrepen",
+                  "€79 per maand voor je salonwebsite met chatbot",
                   "Live binnen 1-2 werkdagen",
                   "AI chatbot standaard inbegrepen",
                   "24/7 systeem, altijd bereikbaar",

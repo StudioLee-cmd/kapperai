@@ -2,6 +2,7 @@
 import React from "react";
 import Container from "@/components/Container";
 import CallbackRequestPopup from "@/components/CallbackRequestPopup";
+import { heroDetails } from "@/data/hero";
 import { siteDetails } from "@/data/siteDetails";
 
 export default function DemoContent() {
@@ -10,7 +11,7 @@ export default function DemoContent() {
       <section className="pt-12 md:pt-16 pb-24 max-w-3xl mx-auto text-center">
         <h1 className="text-4xl md:text-6xl font-extrabold [font-family:var(--font-outfit)] text-foreground">De demo van {siteDetails.siteName}</h1>
         <p className="mt-6 mb-10 text-lg text-foreground/80">
-          Laat je e-mailadres achter voor je demo-aanvraag. Daarna kies je zelf of je een gesprek plant.
+          {heroDetails.phoneOffer} Laat je e-mailadres achter voor je demo-aanvraag. Daarna kies je zelf of je een gesprek plant.
         </p>
         <CallbackRequestPopup inline source="demo_page" onClose={() => undefined} onSent={() => undefined} />
       </section>

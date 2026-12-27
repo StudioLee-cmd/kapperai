@@ -33,10 +33,13 @@ const STATIC_LASTMOD = new Date(`${STATIC_LASTMOD_FALLBACK}T00:00:00Z`)
 // Content date from this preview, kept until the fleet's generated dates catch up.
 const PREVIEW_LASTMOD_BY_ROUTE: Record<string, string> = {
     '/': '2026-12-27',
-    '/gratis-scan': '2026-12-20',
-    '/voice-ai': '2026-12-21',
-    '/gratis-website': '2026-12-21',
-    '/free-trial': '2026-12-21',
+    '/gratis-scan': '2026-12-27',
+    '/voice-ai': '2026-12-27',
+    '/gratis-website': '2026-12-27',
+    '/free-trial': '2026-12-27',
+    '/tarieven': '2026-12-27',
+    '/chatbot': '2026-12-27',
+    '/automatisering': '2026-12-27',
 }
 
 const staticLastmod = (route: string): Date => {

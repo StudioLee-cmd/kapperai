@@ -17,6 +17,7 @@ import {
   BsXCircle,
   BsTelephoneX,
 } from "react-icons/bs";
+import { heroDetails } from "@/data/hero";
 import { ezidaPlan } from "@/data/ezidaPlan";
 import { siteDetails } from "@/data/siteDetails";
 import AiLabel from '@/components/AiLabel';
@@ -113,7 +114,7 @@ const faqs = [
   },
   {
     q: `Wat kost een Voice AI telefonist bij ${brand}?`,
-    a: `De AI-telefonist is een betaalde uitbreiding op je salonwebsite met chatbot. Bekijk onze tarieven voor het websitepakket of vraag een beldemo aan om de mogelijkheden voor je salon te bespreken.`,
+    a: `${heroDetails.phoneOffer} Bekijk onze tarieven voor het websitepakket of vraag een beldemo aan om de mogelijkheden voor je salon te bespreken.`,
   },
   {
     q: "Werkt de Voice AI ook samen met de chatbot en andere automatiseringen?",
@@ -140,9 +141,8 @@ export default function VoiceAIContent() {
           <motion.p
             className="text-lg text-foreground-accent max-w-2xl mx-auto mb-8 sl-reveal sl-reveal-1"
           >
-            Een AI telefonist die elke oproep opneemt in jouw bedrijfsnaam,
-            afspraken inplant en samenvattingen stuurt via WhatsApp, ook als
-            jij niet kunt opnemen.
+            {heroDetails.phoneOffer} Hij neemt op in naam van je salon,
+            plant afspraken in en stuurt samenvattingen via WhatsApp terwijl jij knipt.
           </motion.p>
           <motion.div
             className="flex flex-col sm:flex-row gap-4 justify-center sl-reveal sl-reveal-2"
@@ -421,8 +421,8 @@ export default function VoiceAIContent() {
             <p className="text-sm text-gray-400 mb-4">Telefoonservice als losse add-on, alleen tijdens kantooruren</p>
             <div className="w-16 h-px bg-gray-600 mx-auto mb-4"></div>
             <p className="text-primary font-semibold text-lg">{brand}</p>
-            <p className="text-3xl md:text-4xl font-bold">Salonwebsite vanaf €{ezidaPlan.price} {ezidaPlan.period}</p>
-            <p className="text-sm text-gray-300 mt-2">Chatbot inbegrepen. De AI-telefonist is een betaalde uitbreiding.</p>
+            <p className="text-3xl md:text-4xl font-bold">Salonwebsite €{ezidaPlan.price} {ezidaPlan.period}</p>
+            <p className="text-sm text-gray-300 mt-2">Chatbot inbegrepen. {heroDetails.phoneOffer}</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -454,7 +454,7 @@ export default function VoiceAIContent() {
               <h3 className="text-lg font-bold mb-4 mt-1">{brand}</h3>
               <ul className="space-y-3">
                 {[
-                  `Salonwebsite met chatbot vanaf €${ezidaPlan.price} ${ezidaPlan.period}`,
+                  `Salonwebsite met chatbot €${ezidaPlan.price} ${ezidaPlan.period}`,
                   "Live binnen 1-2 werkdagen",
                   "AI-telefonist als betaalde uitbreiding",
                   "24/7 bereikbaar, ook buiten kantooruren",
