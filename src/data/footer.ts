@@ -1,5 +1,6 @@
 
 import { publicContacts } from "@/data/publicContacts";
+import { heroDetails } from "@/data/hero";
 import { IMenuItem, ISocials } from "@/types";
 
 export const trialLink = { text: "14 dagen proberen voor €1", url: "/free-trial" };
@@ -17,10 +18,10 @@ export const footerDetails: {
     address: string;
     legalName: string;
 } = {
-    subheading: "Focus op knippen, wij op de rest. Wij regelen je telefoontjes, planning en marketing, zodat jij kunt doen waar je goed in bent.",
+    subheading: `Je salonwebsite met chatbot. Wil je ook telefoontjes laten beantwoorden? ${heroDetails.phoneOffer}`,
     services: [
         { text: "Chatbot voor Kappers", url: "/chatbot" },
-        { text: "Voice AI voor Kappers", url: "/voice-ai" },
+        { text: "AI-telefonist voor kappers", url: "/voice-ai" },
         { text: "SEO voor Kappers", url: "/seo" },
         { text: "Social Media voor Kappers", url: "/social-media" },
         { text: "Reviews voor Kappers", url: "/reviews" },
@@ -37,7 +38,7 @@ export const footerDetails: {
     ],
     quickLinks: [
         { text: "Chatbot voor Kappers", url: "/chatbot" },
-        { text: "Voice AI voor Kappers", url: "/voice-ai" },
+        { text: "AI-telefonist voor kappers", url: "/voice-ai" },
         { text: "SEO voor Kappers", url: "/seo" },
         { text: "Social Media voor Kappers", url: "/social-media" },
         { text: "Reviews voor Kappers", url: "/reviews" },

@@ -6,11 +6,11 @@ import HomeLatestBlogs from '@/components/HomeLatestBlogs';
 import SiteSchema from '@/components/SiteSchema';
 import Testimonials from '@/components/Testimonials';
 import HomeScreen from '@/components/HomeScreen';
-import { homeAsks } from '@/data/hero';
+import { bookingExample, heroDetails, homeAsks } from '@/data/hero';
 import { proofBlock } from '@/data/testimonials';
 import styles from '@/components/Home.module.css';
 
-const description = 'KapperAI maakt salonwebsites met chatbot. Bekijk echte ontwerpvoorbeelden, zie hoe de optionele AI-telefonist afspraken plant en doe de gratis AI & SEO-scan.';
+const description = `KapperAI maakt salonwebsites met chatbot. ${heroDetails.phoneOffer} Bekijk de ontwerpen en doe de gratis AI & SEO-scan.`;
 
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
     const { openGraph, twitter } = await parent;
@@ -44,7 +44,7 @@ const steps = [
     },
     {
         title: 'Probeer de AI-telefonist',
-        description: 'Laat je e-mailadres achter voor de demo. Daarna kies je zelf of je een gesprek plant.',
+        description: `${heroDetails.phoneOffer} Laat je e-mailadres achter voor de demo. Daarna kies je zelf of je een gesprek plant.`,
         action: homeAsks.demo,
         name: 'demo',
         caption: 'Het eerste scherm van de demo-aanvraag',
@@ -99,29 +99,44 @@ export default function HomePage() {
 
             <section className={styles.section} aria-labelledby="flow-heading">
                 <h2 id="flow-heading">Van klantvraag tot kappersstoel</h2>
-                <div className={styles.flow}>
-                    <div className={styles.flowEntry}>
+                <figure className={styles.flow} data-explains="flow"
+                    data-gets="Je ziet de afspraak in je agenda en je klant krijgt een herinnering.">
+                    <figcaption>Voorbeeldafspraak van {bookingExample.customer}</figcaption>
+                    <div className={styles.flowEntry} data-step="1">
                         <Link href="/chatbot">
-                            <HiOutlineChatBubbleLeftRight aria-hidden="true" />
-                            <span><strong>Op je website</strong><small>Klanten vinden informatie en kunnen online boeken.</small></span>
+                            <strong><HiOutlineChatBubbleLeftRight aria-hidden="true" /> Chatbot op je website</strong>
+                            <span className={styles.bubble}>{bookingExample.request}</span>
+                            <span className={styles.reply}>Ja, {bookingExample.customer}. Je staat voor morgen om {bookingExample.time} uur in de agenda.</span>
                         </Link>
                         <Link href="/voice-ai">
-                            <HiOutlinePhone aria-hidden="true" />
-                            <span><strong>Aan de telefoon</strong><small>Je AI-telefonist kan boeken.</small></span>
+                            <strong><HiOutlinePhone aria-hidden="true" /> Of via de AI-telefonist</strong>
+                            <span>Als {bookingExample.customer} belt, boekt de AI-telefonist in dezelfde agenda.</span>
+                            <small>Betaalde uitbreiding</small>
                         </Link>
                     </div>
                     <span className={styles.flowConnector} aria-hidden="true" />
-                    <div className={styles.flowAgenda}>
-                        <HiOutlineCalendarDays aria-hidden="true" />
-                        <strong>Afspraak in je agenda</strong>
-                        <small>Jij ziet wie er in je stoel zit.</small>
+                    <div className={styles.flowAgenda} data-step="2">
+                        <strong><HiOutlineCalendarDays aria-hidden="true" /> Je agenda · Morgen</strong>
+                        <div className={styles.slot}>
+                            <time dateTime="14:00">{bookingExample.time}</time>
+                            <div className={styles.booking}>
+                                <span><b>{bookingExample.customer}</b><br />{bookingExample.service}</span>
+                            </div>
+                        </div>
+                        <div className={styles.slot}>
+                            <time dateTime="14:30">14.30</time>
+                        </div>
                     </div>
                     <span className={styles.flowConnector} aria-hidden="true" />
-                    <Link href="/automatisering" className={styles.flowReminder}>
-                        <HiOutlineBellAlert aria-hidden="true" />
-                        <span><strong>Vóór het bezoek</strong><small>Stuur automatisch een herinnering.</small></span>
+                    <Link href="/automatisering" className={styles.flowReminder} data-step="3">
+                        <strong><HiOutlineBellAlert aria-hidden="true" /> Herinnering via WhatsApp</strong>
+                        <span className={styles.bubble}>
+                            Hoi {bookingExample.customer}, morgen om {bookingExample.time} uur verwachten we je voor een knipbeurt.
+                            Tot dan! Even verzetten? App ons gerust.
+                        </span>
+                        <small>Een dag voor de afspraak</small>
                     </Link>
-                </div>
+                </figure>
                 <ul className={styles.moreServices}>
                     <li><Link href="/seo"><HiOutlineGlobeAlt aria-hidden="true" /> Lokale SEO</Link></li>
                     <li><Link href="/reviews">Reviews</Link></li>

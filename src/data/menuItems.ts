@@ -14,7 +14,7 @@ export const menuItems: IMenuItem[] = [
         url: "#",
         children: [
             { text: "Chatbot op je site", url: "/chatbot" },
-            { text: "Telefoon die opneemt", url: "/voice-ai" },
+            { text: "AI-telefonist (betaalde uitbreiding)", url: "/voice-ai" },
             { text: "Marketing die vanzelf loopt", url: "/automatisering" },
             { text: "Je website", url: "/gratis-website" },
         ]
