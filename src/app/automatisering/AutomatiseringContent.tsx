@@ -24,6 +24,7 @@ import {
   BsBriefcase,
 } from "react-icons/bs";
 import { siteDetails } from "@/data/siteDetails";
+import AiLabel from '@/components/AiLabel';
 
 const niche = siteDetails.niche?.toLowerCase() || "kappers";
 const nicheSingular = niche.endsWith("s") ? niche.slice(0, -1) : niche;
@@ -202,12 +203,13 @@ export default function AutomatiseringContent() {
             className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden shadow-xl"
           >
             <Image
-              src="/images/services/automatisering-workflow.jpg"
+              src="/images/services/automatisering-workflow.jpg" aria-describedby="ai-beeld-automatisering-workflow"
               alt="Workflow automatisering voor kappers: receptiebalie met laptop, smartphone, leather notebook en timer terwijl de salon op de achtergrond draait"
               fill
               className="object-cover"
               priority
             />
+            <AiLabel id="ai-beeld-automatisering-workflow" />
           </motion.div>
         </div>
       </section>
@@ -350,11 +352,12 @@ export default function AutomatiseringContent() {
               className="relative aspect-[4/5] md:aspect-square rounded-3xl overflow-hidden shadow-lg"
             >
               <Image
-                src="/images/services/automatisering-hero.jpg"
+                src="/images/services/automatisering-hero.jpg" aria-describedby="ai-beeld-automatisering-hero"
                 alt="Smartphone op kapsalon counter toont automatische herinnering: klant gaat de afspraak van morgen bevestigen"
                 fill
                 className="object-cover"
               />
+              <AiLabel id="ai-beeld-automatisering-hero" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 30 }}
@@ -443,11 +446,12 @@ export default function AutomatiseringContent() {
             className="relative aspect-[4/5] md:aspect-square rounded-3xl overflow-hidden shadow-lg"
           >
             <Image
-              src="/images/services/automatisering-whatsapp.jpg"
+              src="/images/services/automatisering-whatsapp.jpg" aria-describedby="ai-beeld-automatisering-whatsapp"
               alt="Klant ontvangt automatische WhatsApp herinnering van de kapsalon en bevestigt met één tik"
               fill
               className="object-cover"
             />
+            <AiLabel id="ai-beeld-automatisering-whatsapp" />
           </motion.div>
         </div>
       </section>
@@ -462,11 +466,12 @@ export default function AutomatiseringContent() {
             className="relative aspect-square rounded-3xl overflow-hidden shadow-lg order-2 md:order-1"
           >
             <Image
-              src="/images/services/automatisering-section.jpg"
+              src="/images/services/automatisering-section.jpg" aria-describedby="ai-beeld-automatisering-section"
               alt="Kapsalon in volle gang: kapper knipt klant terwijl het workflow-automatisering systeem op de achtergrond alle communicatie afhandelt"
               fill
               className="object-cover"
             />
+            <AiLabel id="ai-beeld-automatisering-section" />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 30 }}
