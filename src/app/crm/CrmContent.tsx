@@ -129,7 +129,7 @@ export default function CrmContent() {
       <section className="py-12 md:py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <motion.p
-            className="text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
+            className="text-foreground dark:text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
           >
             CRM voor {siteDetails.niche}
           </motion.p>
@@ -250,7 +250,7 @@ export default function CrmContent() {
                 transition={{ delay: i * 0.1 }}
                 className="flex gap-6 bg-background rounded-2xl p-6 md:p-8"
               >
-                <div className="text-4xl md:text-5xl font-bold text-primary flex-shrink-0">
+                <div className="text-4xl md:text-5xl font-bold text-foreground dark:text-primary flex-shrink-0">
                   {s.number}
                 </div>
                 <div>
@@ -320,19 +320,19 @@ export default function CrmContent() {
           <h3 className="text-xl md:text-2xl font-bold text-center mb-6">Combineer met andere AI-tools</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Link href="/automatisering" className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Workflow Automatisering</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">Workflow Automatisering</h3>
                 <p className="text-foreground-accent text-sm mb-3">Herinneringen, lead-opvolging en winback automatisch versturen vanuit de CRM.</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
               </Link>
               <Link href="/chatbot" className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">AI Chatbot</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">AI Chatbot</h3>
                 <p className="text-foreground-accent text-sm mb-3">Chatbot-gesprekken landen automatisch bij het juiste klantprofiel in de CRM.</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
               </Link>
               <Link href="/voice-ai" className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Voice AI Telefonist</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">Voice AI Telefonist</h3>
                 <p className="text-foreground-accent text-sm mb-3">Elk telefoongesprek wordt samengevat en gekoppeld aan de klant in je CRM.</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
               </Link>
           </div>
         </div>
@@ -386,7 +386,7 @@ export default function CrmContent() {
           </div>
           <p className="text-sm text-foreground-accent mt-6">
             Of bekijk eerst onze{" "}
-            <a href="/tarieven" className="text-primary hover:underline">tarieven</a>
+            <a href="/tarieven" className="text-foreground dark:text-primary underline">tarieven</a>
           </p>
         </div>
       </section>

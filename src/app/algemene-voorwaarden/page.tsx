@@ -162,7 +162,7 @@ const TermsPage: React.FC = () => {
                             <li><strong>Adres:</strong> {footerDetails.address}</li>
                             <li><strong>KVK:</strong> {footerDetails.kvk}</li>
                             <li><strong>BTW:</strong> {footerDetails.btw}</li>
-                            <li><strong>Email:</strong> <a href={`mailto:${footerDetails.email}`} className="text-primary hover:underline">{footerDetails.email}</a></li>
+                            <li><strong>Email:</strong> <a href={`mailto:${footerDetails.email}`} className="text-foreground dark:text-primary underline">{footerDetails.email}</a></li>
                         </ul>
                     </div>
                 </div>

@@ -147,7 +147,7 @@ export default function GratisWebsiteContent({ looks }: { looks: FunnelLook[] })
                 <div className={`flex items-center gap-2 ${step >= s.n ? "text-foreground" : "text-foreground-accent/60"}`}>
                   <span className={`w-7 h-7 rounded-full grid place-items-center text-xs font-bold border ${
                     step > s.n ? "bg-primary border-primary text-black"
-                    : step === s.n ? "border-primary text-primary" : "border-foreground-accent/30"}`}>
+                    : step === s.n ? "border-primary text-foreground dark:text-primary" : "border-foreground-accent/30"}`}>
                     {step > s.n ? <BsCheck2 /> : s.n}
                   </span>
                   <span className="hidden sm:inline font-medium">{s.t}</span>
@@ -211,7 +211,7 @@ export default function GratisWebsiteContent({ looks }: { looks: FunnelLook[] })
                               Dit wil ik <BsArrowRight />
                             </button>
                             <a href={l.url} target="_blank" rel="noopener noreferrer"
-                               className="text-sm font-semibold text-foreground-accent hover:text-primary inline-flex items-center gap-1.5">
+                               className="text-sm font-semibold text-foreground-accent hover:text-foreground dark:hover:text-primary inline-flex items-center gap-1.5">
                               Bekijken <BsBoxArrowUpRight className="text-xs" />
                             </a>
                           </div>
@@ -238,7 +238,7 @@ export default function GratisWebsiteContent({ looks }: { looks: FunnelLook[] })
                       <p className="text-xs uppercase tracking-wider text-foreground-accent">Jouw keuze</p>
                       <p className="font-bold">{look.label}</p>
                     </div>
-                    <button onClick={() => setStep(1)} className="text-sm font-semibold text-foreground-accent hover:text-primary inline-flex items-center gap-1.5">
+                    <button onClick={() => setStep(1)} className="text-sm font-semibold text-foreground-accent hover:text-foreground dark:hover:text-primary inline-flex items-center gap-1.5">
                       <BsArrowLeft /> Ander ontwerp
                     </button>
                   </div>
@@ -259,7 +259,7 @@ export default function GratisWebsiteContent({ looks }: { looks: FunnelLook[] })
                       { n: "domein", l: "Gewenste domeinnaam", p: "Optioneel" },
                     ].map((f) => (
                       <label key={f.n} className={`block text-sm ${f.n === "bedrijf" ? "sm:col-span-2" : ""}`}>
-                        <span className="font-medium">{f.l}{f.req && <span className="text-primary"> *</span>}</span>
+                        <span className="font-medium">{f.l}{f.req && <span className="text-foreground dark:text-primary"> *</span>}</span>
                         <input
                           name={f.n} type={f.type || "text"} placeholder={f.p} required={f.req}
                           value={(form as Record<string, string>)[f.n]} onChange={change}
@@ -278,7 +278,7 @@ export default function GratisWebsiteContent({ looks }: { looks: FunnelLook[] })
 
                   {klaar && (
                     <p className="mt-3 text-sm text-foreground-accent">
-                      Opent niet vanzelf? <a className="text-primary font-semibold underline" href={klaar}>Klik hier voor je voorbeeld</a>.
+                      Opent niet vanzelf? <a className="text-foreground dark:text-primary font-semibold underline" href={klaar}>Klik hier voor je voorbeeld</a>.
                     </p>
                   )}
                   <p className="mt-3 text-xs text-foreground-accent">
@@ -302,7 +302,7 @@ export default function GratisWebsiteContent({ looks }: { looks: FunnelLook[] })
           </div>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="rounded-2xl border border-primary/40 bg-primary/5 p-7">
-              <p className="text-sm font-bold uppercase tracking-wider text-primary mb-3">Gratis</p>
+              <p className="text-sm font-bold uppercase tracking-wider text-foreground dark:text-primary mb-3">Gratis</p>
               <h3 className="text-xl font-bold mb-3">Het ontwerp. En het bestand.</h3>
               <p className="text-foreground-accent mb-4">
                 Je kiest een van onze websites, ziet 'm op je eigen naam, en het ontwerpbestand is van jou.
@@ -330,7 +330,7 @@ export default function GratisWebsiteContent({ looks }: { looks: FunnelLook[] })
                   <li key={t} className="flex items-start gap-2"><BsCheck2 className="text-foreground-accent mt-1 flex-none" /> {t}</li>
                 ))}
               </ul>
-              <Link href="/tarieven" className="mt-5 inline-flex items-center gap-2 font-semibold text-primary">
+              <Link href="/tarieven" className="mt-5 inline-flex items-center gap-2 font-semibold text-foreground dark:text-primary">
                 Bekijk wat erin zit <BsArrowRight />
               </Link>
             </div>
@@ -379,7 +379,7 @@ export default function GratisWebsiteContent({ looks }: { looks: FunnelLook[] })
             ].map((f) => (
               <details key={f.q} className="group rounded-xl border border-foreground-accent/15 bg-white/5 p-5">
                 <summary className="cursor-pointer font-semibold list-none flex items-center justify-between gap-4">
-                  {f.q}<span className="text-primary text-xl group-open:rotate-45 transition-transform">+</span>
+                  {f.q}<span className="text-foreground dark:text-primary text-xl group-open:rotate-45 transition-transform">+</span>
                 </summary>
                 <p className="mt-3 text-foreground-accent">{f.a}</p>
               </details>

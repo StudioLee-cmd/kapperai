@@ -128,7 +128,7 @@ export default function ChatbotContent() {
       <section className="py-12 md:py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <motion.p
-            className="text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
+            className="text-foreground dark:text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
           >
             AI Chatbot
           </motion.p>
@@ -258,7 +258,7 @@ export default function ChatbotContent() {
                 className="flex flex-col items-center text-center relative"
               >
                 <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-4 border-4 border-white dark:border-neutral-900 relative z-10">
-                  <span className="text-xl font-bold text-primary">{step.number}</span>
+                  <span className="text-xl font-bold text-foreground dark:text-primary">{step.number}</span>
                 </div>
                 <h3 className="text-lg font-bold mb-2">{step.title}</h3>
                 <p className="text-foreground-accent text-sm max-w-xs">{step.desc}</p>
@@ -391,9 +391,9 @@ export default function ChatbotContent() {
                 href={item.href}
                 className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all"
               >
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">{item.title}</h3>
                 <p className="text-foreground-accent text-sm mb-3">{item.desc}</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">
                   Bekijk <BsArrowRight size={14} />
                 </span>
               </Link>
@@ -481,7 +481,7 @@ export default function ChatbotContent() {
               <details key={i} className="group border border-[var(--card-border)] rounded-xl">
                 <summary className="cursor-pointer p-5 font-semibold text-lg flex justify-between items-center">
                   {faq.q}
-                  <span className="text-primary group-open:rotate-45 transition-transform text-2xl">+</span>
+                  <span className="text-foreground dark:text-primary group-open:rotate-45 transition-transform text-2xl">+</span>
                 </summary>
                 <div className="px-5 pb-5 text-foreground-accent">{faq.a}</div>
               </details>
@@ -522,7 +522,7 @@ export default function ChatbotContent() {
           </div>
           <p className="text-sm text-foreground-accent mt-6">
             Of bekijk eerst onze{" "}
-            <Link href="/tarieven" className="text-primary hover:underline">tarieven</Link>
+            <Link href="/tarieven" className="text-foreground dark:text-primary underline">tarieven</Link>
           </p>
         </div>
       </section>

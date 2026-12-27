@@ -70,7 +70,7 @@ const Header: React.FC = () => {
                                         </button>
                                         <div className={`absolute top-full left-0 mt-1 bg-[var(--card-background)] border border-[var(--card-border)] rounded-xl shadow-xl py-2 min-w-[200px] z-50 transition-all duration-200 ease-out origin-top ${openDropdown === item.text ? "opacity-100 scale-y-100" : "opacity-0 scale-y-0 pointer-events-none"}`}>
                                             {item.children.map(child => (
-                                                <Link key={child.text} href={child.url} className="block px-4 py-2 text-sm text-foreground hover:text-primary hover:bg-[var(--card-border)]/30 transition-colors" onClick={() => setOpenDropdown(null)}>
+                                                <Link key={child.text} href={child.url} className="block px-4 py-2 text-sm text-foreground hover:underline dark:hover:text-primary hover:bg-[var(--card-border)]/30 transition-colors" onClick={() => setOpenDropdown(null)}>
                                                     {child.text}
                                                 </Link>
                                             ))}
@@ -136,14 +136,14 @@ const Header: React.FC = () => {
                                         <span className="text-foreground font-semibold block mb-2">{item.text}</span>
                                         <div className="pl-4 space-y-2">
                                             {item.children.map(child => (
-                                                <Link key={child.text} href={child.url} className="text-foreground hover:text-primary block text-sm" onClick={toggleMenu}>
+                                                <Link key={child.text} href={child.url} className="text-foreground hover:underline dark:hover:text-primary block text-sm" onClick={toggleMenu}>
                                                     {child.text}
                                                 </Link>
                                             ))}
                                         </div>
                                     </div>
                                 ) : (
-                                    <Link href={item.url} className="text-foreground hover:text-primary block" onClick={toggleMenu}>
+                                    <Link href={item.url} className="text-foreground hover:underline dark:hover:text-primary block" onClick={toggleMenu}>
                                         {item.text}
                                     </Link>
                                 )}

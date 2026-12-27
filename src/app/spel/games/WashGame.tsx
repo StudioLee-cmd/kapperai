@@ -321,7 +321,7 @@ export default function WashGame({ onComplete, onExit }: WashGameProps) {
               <span className="font-bold text-green-500">Groene zone</span> = snel spoelen
             </p>
             <p>
-              <span className="font-bold text-yellow-500">Gele zone</span> = langzaam spoelen
+              <span className="font-bold text-neutral-900">Gele zone</span> = langzaam spoelen
             </p>
             <p>
               <span className="font-bold text-red-500">Rode zone</span> = AU! Te heet! 3 brandwonden = game over!
@@ -394,7 +394,7 @@ export default function WashGame({ onComplete, onExit }: WashGameProps) {
 
           <div className="bg-yellow-50 rounded-xl py-3 px-4 mb-6 inline-flex items-center gap-2">
             <span className="text-2xl">&#x1FA99;</span>
-            <span className="text-xl font-bold text-yellow-700">+{result.coins}</span>
+            <span className="text-xl font-bold text-neutral-900">+{result.coins}</span>
           </div>
 
           <div className="space-y-2">

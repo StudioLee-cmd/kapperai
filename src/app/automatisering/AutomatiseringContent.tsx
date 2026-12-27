@@ -156,7 +156,7 @@ export default function AutomatiseringContent() {
       <section className="py-12 md:py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <motion.p
-            className="text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
+            className="text-foreground dark:text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
           >
             Workflow Automatisering
           </motion.p>
@@ -289,7 +289,7 @@ export default function AutomatiseringContent() {
                 className="flex flex-col items-center text-center relative"
               >
                 <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-4 border-4 border-white dark:border-neutral-900 relative z-10">
-                  <span className="text-xl font-bold text-primary">{step.number}</span>
+                  <span className="text-xl font-bold text-foreground dark:text-primary">{step.number}</span>
                 </div>
                 <h3 className="text-lg font-bold mb-2">{step.title}</h3>
                 <p className="text-foreground-accent text-sm max-w-xs">{step.desc}</p>
@@ -333,7 +333,7 @@ export default function AutomatiseringContent() {
       <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
+            <div className="inline-flex items-center gap-2 bg-primary/10 text-foreground dark:text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
               <BsBell size={14} /> Featured workflow
             </div>
             <h2 className="text-2xl md:text-3xl font-bold mb-3">
@@ -380,11 +380,11 @@ export default function AutomatiseringContent() {
               </p>
               <p>
                 Combineer dit met onze{" "}
-                <Link href="/voice-ai" className="text-primary hover:underline">
+                <Link href="/voice-ai" className="text-foreground dark:text-primary underline">
                   ai telefonist voor kappers
                 </Link>{" "}
                 en de{" "}
-                <Link href="/chatbot" className="text-primary hover:underline">
+                <Link href="/chatbot" className="text-foreground dark:text-primary underline">
                   ai chatbot voor kappers
                 </Link>{" "}
                 en je hebt één gesloten lus: van eerste contact tot bevestigde
@@ -498,15 +498,15 @@ export default function AutomatiseringContent() {
               </p>
               <p>
                 Combineer workflow automatisering met onze{" "}
-                <Link href="/chatbot" className="text-primary hover:underline">
+                <Link href="/chatbot" className="text-foreground dark:text-primary underline">
                   ai chatbot voor kappers
                 </Link>
                 ,{" "}
-                <Link href="/voice-ai" className="text-primary hover:underline">
+                <Link href="/voice-ai" className="text-foreground dark:text-primary underline">
                   ai telefonist voor kappers
                 </Link>{" "}
                 en{" "}
-                <Link href="/crm" className="text-primary hover:underline">
+                <Link href="/crm" className="text-foreground dark:text-primary underline">
                   crm voor kappers
                 </Link>{" "}
                 en je hebt één gesloten systeem dat van eerste contact tot
@@ -651,7 +651,7 @@ export default function AutomatiseringContent() {
             </a>
             <Link
               href="/gratis-scan"
-              className="inline-flex items-center justify-center gap-2 border border-primary/30 text-primary px-8 py-3 rounded-xl font-semibold hover:bg-primary/10 transition-all"
+              className="inline-flex items-center justify-center gap-2 border border-primary/30 text-foreground dark:text-primary px-8 py-3 rounded-xl font-semibold hover:bg-primary/10 transition-all"
             >
               <BsLightning /> Vraag Gratis Scan aan
             </Link>

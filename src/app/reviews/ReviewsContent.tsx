@@ -214,7 +214,7 @@ export default function ReviewsContent() {
       <section className="py-20 bg-gray-50 dark:bg-neutral-800/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp}>
-            <span className="text-primary font-bold tracking-wider uppercase text-sm">
+            <span className="text-foreground dark:text-primary font-bold tracking-wider uppercase text-sm">
               De impact van reviews
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-2 mb-6">
@@ -280,7 +280,7 @@ export default function ReviewsContent() {
       <section className="py-20 bg-gray-50 dark:bg-neutral-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} className="text-center mb-16">
-            <span className="text-primary font-bold tracking-wider uppercase text-sm">
+            <span className="text-foreground dark:text-primary font-bold tracking-wider uppercase text-sm">
               Simpel en effectief
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-2">
@@ -303,7 +303,7 @@ export default function ReviewsContent() {
                 <div className="w-32 h-32 bg-white dark:bg-neutral-800 rounded-full flex items-center justify-center shadow-lg border-4 border-white dark:border-neutral-700 mb-6 hover:scale-110 transition-transform">
                   <step.icon size={40} className="text-primary" />
                 </div>
-                <span className="text-sm font-bold text-primary mb-2">
+                <span className="text-sm font-bold text-foreground dark:text-primary mb-2">
                   Stap {index + 1}
                 </span>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
@@ -345,7 +345,7 @@ export default function ReviewsContent() {
       <section className="py-20 bg-white dark:bg-neutral-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} className="text-center mb-16">
-            <span className="text-primary font-bold tracking-wider uppercase text-sm">
+            <span className="text-foreground dark:text-primary font-bold tracking-wider uppercase text-sm">
               Alles inbegrepen
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-2">
@@ -382,7 +382,7 @@ export default function ReviewsContent() {
       <section className="py-20 bg-gray-50 dark:bg-neutral-800/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp}>
-            <span className="text-primary font-bold tracking-wider uppercase text-sm">
+            <span className="text-foreground dark:text-primary font-bold tracking-wider uppercase text-sm">
               Waarom nu starten
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-2 mb-6">
@@ -411,7 +411,7 @@ export default function ReviewsContent() {
       <section className="py-20 bg-white dark:bg-neutral-900">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} className="text-center mb-16">
-            <span className="text-primary font-bold tracking-wider uppercase text-sm">
+            <span className="text-foreground dark:text-primary font-bold tracking-wider uppercase text-sm">
               Vergelijk en bespaar
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-2">
@@ -523,19 +523,19 @@ export default function ReviewsContent() {
           <h3 className="text-xl md:text-2xl font-bold text-center mb-6">Combineer met andere AI-tools</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Link href="/review-pakket" className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Review Pakket (NFC)</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">Review Pakket (NFC)</h3>
                 <p className="text-foreground-accent text-sm mb-3">Combineer met fysieke NFC review-cards en kaartjes voor instant 5-sterren.</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
               </Link>
               <Link href="/seo" className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">SEO voor Kappers</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">SEO voor Kappers</h3>
                 <p className="text-foreground-accent text-sm mb-3">Reviews voeden je Google ranking, dus combineer met SEO automatisering.</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
               </Link>
               <Link href="/automatisering" className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Workflow Automatisering</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">Workflow Automatisering</h3>
                 <p className="text-foreground-accent text-sm mb-3">Review-verzoeken automatisch versturen na elke afspraak, op het juiste moment.</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
               </Link>
           </div>
         </div>
@@ -563,7 +563,7 @@ export default function ReviewsContent() {
                 <details className="group bg-white dark:bg-neutral-800 border border-gray-100 dark:border-neutral-700 rounded-2xl overflow-hidden">
                   <summary className="flex items-center justify-between cursor-pointer p-6 text-lg font-semibold text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-neutral-700/50 transition-colors list-none [&::-webkit-details-marker]:hidden">
                     <span>{faq.question}</span>
-                    <span className="text-primary ml-4 flex-shrink-0 group-open:rotate-45 transition-transform duration-200 text-2xl">
+                    <span className="text-foreground dark:text-primary ml-4 flex-shrink-0 group-open:rotate-45 transition-transform duration-200 text-2xl">
                       +
                     </span>
                   </summary>
@@ -598,7 +598,7 @@ export default function ReviewsContent() {
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 Klaar om meer 5-sterren reviews te verzamelen?
               </h2>
-              <p className="text-lg text-yellow-100 mb-8 max-w-2xl mx-auto">
+              <p className="text-lg text-foreground dark:text-yellow-100 mb-8 max-w-2xl mx-auto">
                 Plan een gratis adviesgesprek van 15 minuten. We bekijken je huidige
                 Google-score en laten zien hoeveel reviews je kunt verwachten.
               </p>
