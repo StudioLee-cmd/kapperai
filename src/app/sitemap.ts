@@ -14,7 +14,7 @@ const STATIC_LASTMOD_BY_ROUTE: Record<string, string> = {
     '/review-pakket': '2026-07-25',
     '/tarieven': '2026-08-14',
     '/gratis-website': '2026-07-25',
-    '/chatbot': '2026-07-25',
+    '/chatbot': '2026-12-28',
     '/voice-ai': '2026-07-25',
     '/seo': '2026-07-25',
     '/reviews': '2026-07-25',
