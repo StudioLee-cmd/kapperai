@@ -48,7 +48,7 @@ const features = [
   {
     icon: BsCalendar3,
     title: "Afspraken boeken",
-    desc: `Klanten plannen direct een afspraak via de chatbot, zonder dat jij hoeft te bellen of mailen.`,
+    desc: `Klanten plannen direct een afspraak via de chatbot, zonder dat jij hoeft te bellen of mailen. Voor een eerste behandeling die lastig te plannen is, kun je ook eerst een korte kennismaking aanbieden. Zo kan je salon inschatten hoeveel tijd de behandeling vraagt.`,
   },
   {
     icon: BsGlobe,
