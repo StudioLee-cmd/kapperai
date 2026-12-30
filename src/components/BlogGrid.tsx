@@ -3,6 +3,8 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { articleLayout } from '@/utils/articleLayout';
+import '@/utils/articleLayout.css';
 import AiLabel, { aiLabelId } from '@/components/AiLabel';
 
 interface Author {
@@ -85,12 +87,12 @@ export default function BlogGrid({ posts, clusters }: BlogGridProps) {
                     >
                         <Link
                             href={`/blog/${post.slug}`}
-                            className="relative h-48 w-full overflow-hidden"
+                            className="relative h-48 w-full overflow-hidden" data-card-layout={articleLayout(post.slug)?.cover}
                         >
                             {/* The first picture is the page's largest paint, so it never waits for lazy loading and is
                                 fetched first (measured 11-11: lazy-loaded LCP on mobile). The rest stay lazy so they do not compete. */}
                             <Image
-                                src={post.image}
+                                src={post.image} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                                 alt={post.title}
                                 aria-describedby={post.aiImage ? aiLabelId(post.image) : undefined}
                                 fill

@@ -1,0 +1,18 @@
+{
+  "ai-telefonist-kapsalon-volle-agenda": {
+    "cover": "last",
+    "position": "left",
+    "quote": "inset",
+    "related": "before",
+    "summary": "first",
+    "table": "inline"
+  },
+  "eigenaar-website-domein-kapsalon": {
+    "cover": "right",
+    "position": "right",
+    "quote": "wide",
+    "related": "after",
+    "summary": "first",
+    "table": "wide"
+  }
+}
