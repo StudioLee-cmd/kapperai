@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { articleLayout } from '@/utils/articleLayout';
 import '@/utils/articleLayout.css';
 import AiLabel, { aiLabelId } from '@/components/AiLabel';
 
@@ -35,10 +34,125 @@ interface BlogGridProps {
     clusters: ClusterInfo[];
 }
 
+const cardHovers: Record<string, string> = {
+    "/images/blog/aanbetaling-kapsalon-deposit-no-shows.jpg": "/images/blog/aanbetaling-kapsalon-deposit-no-shows-2.jpg",
+    "/images/blog/afspraakherinneringen-kapsalon-templates.jpg": "/images/blog/afspraakherinneringen-kapsalon-templates-2.jpg",
+    "/images/blog/afspraakherinneringen-voor-kappers-automatiseren.jpg": "/images/blog/afspraakherinneringen-voor-kappers-automatiseren-2.jpg",
+    "/images/blog/ai-chatbot-kapsalon-website-vragen-automatiseren.jpg": "/images/blog/ai-chatbot-kapsalon-website-vragen-automatiseren-2.jpg",
+    "/images/blog/ai-telefonist-kapsalon-volle-agenda.jpg": "/images/blog/ai-telefonist-kapsalon-volle-agenda-2.jpg",
+    "/images/blog/ai-telefonist-kapsalon-wanneer-loont.jpg": "/images/blog/ai-telefonist-kapsalon-wanneer-loont-2.jpg",
+    "/images/blog/ai-telefonist-trainen-kapsalon-hoeveel-data.jpg": "/images/blog/ai-telefonist-trainen-kapsalon-hoeveel-data-2.jpg",
+    "/images/blog/ai-telefoniste-voor-kappers.jpg": "/images/blog/ai-telefoniste-voor-kappers-2.jpg",
+    "/images/blog/ai-telefoniste-voor-kappers.png": "/images/blog/ai-telefoniste-voor-kappers-2.jpg",
+    "/images/blog/automatische-opvolging-kapper-leads.jpg": "/images/blog/automatische-opvolging-kapper-leads-2.jpg",
+    "/images/blog/avg-voor-en-na-fotos-kapper-toestemming.jpg": "/images/blog/avg-voor-en-na-fotos-kapper-toestemming-2.jpg",
+    "/images/blog/boekhouding-kapsalon-automatiseren-facturen-payout.jpg": "/images/blog/boekhouding-kapsalon-automatiseren-facturen-payout-2.jpg",
+    "/images/blog/branding-refresh-salon-naam-visuele-identiteit.jpg": "/images/blog/branding-refresh-salon-naam-visuele-identiteit-2.jpg",
+    "/images/blog/bridal-trial-run-flow-kapper.jpg": "/images/blog/bridal-trial-run-flow-kapper-2.jpg",
+    "/images/blog/btw-tarief-9-procent-kapper-low-tariff-regels-2026.jpg": "/images/blog/btw-tarief-9-procent-kapper-low-tariff-regels-2026-2.jpg",
+    "/images/blog/chatbot-koppelen-salonsoftware-agenda.jpg": "/images/blog/chatbot-koppelen-salonsoftware-agenda-2.jpg",
+    "/images/blog/chatbot-trainen-kapsalon-data-4-manieren.jpg": "/images/blog/chatbot-trainen-kapsalon-data-4-manieren-2.jpg",
+    "/images/blog/chatbot-vs-faq-pagina-kapper-boekingen.jpg": "/images/blog/chatbot-vs-faq-pagina-kapper-boekingen-2.jpg",
+    "/images/blog/concurrentieanalyse-kapper-onderscheiden.jpg": "/images/blog/concurrentieanalyse-kapper-onderscheiden-2.jpg",
+    "/images/blog/crm-implementatie-kapsalon-roadmap-5-dagen.jpg": "/images/blog/crm-implementatie-kapsalon-roadmap-5-dagen-2.jpg",
+    "/images/blog/crm-voor-kappers-klantkaart-stylist-klantbeleving.jpg": "/images/blog/crm-voor-kappers-klantkaart-stylist-klantbeleving-2.jpg",
+    "/images/blog/davinci-salonsoftware-vervangen-of-ernaast-zetten.jpg": "/images/blog/davinci-salonsoftware-vervangen-of-ernaast-zetten-2.jpg",
+    "/images/blog/eigenaar-website-domein-kapsalon.jpg": "/images/blog/eigenaar-website-domein-kapsalon-2.jpg",
+    "/images/blog/extensions-haarwerk-high-ticket-kapper.jpg": "/images/blog/extensions-haarwerk-high-ticket-kapper-2.jpg",
+    "/images/blog/facebook-lokale-kapsalon-2026-nog-zinvol.jpg": "/images/blog/facebook-lokale-kapsalon-2026-nog-zinvol-2.jpg",
+    "/images/blog/gemiste-telefoontjes-kapper-boekingen.jpg": "/images/blog/gemiste-telefoontjes-kapper-boekingen-2.jpg",
+    "/images/blog/google-bedrijfsprofiel-foto-kapper-klanten.jpg": "/images/blog/google-bedrijfsprofiel-foto-kapper-klanten-2.jpg",
+    "/images/blog/google-bedrijfsprofiel-kapper-5-onbenutte-features.jpg": "/images/blog/google-bedrijfsprofiel-kapper-5-onbenutte-features-2.jpg",
+    "/images/blog/google-posts-kapsalon-contentkalender.jpg": "/images/blog/google-posts-kapsalon-contentkalender-2.jpg",
+    "/images/blog/google-qa-kapsalon-verkoopkanaal.jpg": "/images/blog/google-qa-kapsalon-verkoopkanaal-2.jpg",
+    "/images/blog/google-reviews-vragen-kapsalon-script.jpg": "/images/blog/google-reviews-vragen-kapsalon-script-2.jpg",
+    "/images/blog/hoe-ai-kappers-helpt.jpg": "/images/blog/hoe-ai-kappers-helpt-2.jpg",
+    "/images/blog/hoe-ai-kappers-helpt.png": "/images/blog/hoe-ai-kappers-helpt-2.jpg",
+    "/images/blog/inactieve-klanten-terughalen-kapper-mailflow.jpg": "/images/blog/inactieve-klanten-terughalen-kapper-mailflow-2.jpg",
+    "/images/blog/influencer-stylist-samenwerking-lokaal-kapper.jpg": "/images/blog/influencer-stylist-samenwerking-lokaal-kapper-2.jpg",
+    "/images/blog/instagram-contentkalender-kapsalon.jpg": "/images/blog/instagram-contentkalender-kapsalon-2.jpg",
+    "/images/blog/instagram-reels-kapper-meer-boekingen.jpg": "/images/blog/instagram-reels-kapper-meer-boekingen-2.jpg",
+    "/images/blog/kapper-van-eerste-afspraak-naar-vaste-klant-leadopvolging.jpg": "/images/blog/kapper-van-eerste-afspraak-naar-vaste-klant-leadopvolging-2.jpg",
+    "/images/blog/kapper-vindbaar-chatgpt-ai-search.jpg": "/images/blog/kapper-vindbaar-chatgpt-ai-search-2.jpg",
+    "/images/blog/kapper-website-laten-maken-wat-je-moet-weten.jpg": "/images/blog/kapper-website-laten-maken-wat-je-moet-weten-2.jpg",
+    "/images/blog/kappers-boekings-conversie-verbeteren.jpg": "/images/blog/kappers-boekings-conversie-verbeteren-2.jpg",
+    "/images/blog/kapsalon-24-7-bereikbaar-zonder-personeel.jpg": "/images/blog/kapsalon-24-7-bereikbaar-zonder-personeel-2.jpg",
+    "/images/blog/kapsalon-aan-huis-beginnen-checklist.jpg": "/images/blog/kapsalon-aan-huis-beginnen-checklist-2.jpg",
+    "/images/blog/kapsalon-automatiseren-tijdbesparing.jpg": "/images/blog/kapsalon-automatiseren-tijdbesparing-2.jpg",
+    "/images/blog/kapsalon-chatbot-functies-checklist.jpg": "/images/blog/kapsalon-chatbot-functies-checklist-2.jpg",
+    "/images/blog/kapsalon-promoten-gratis-nieuwe-klanten.jpg": "/images/blog/kapsalon-promoten-gratis-nieuwe-klanten-2.jpg",
+    "/images/blog/kapsalon-reels-scroll-stoppen-3-seconden.jpg": "/images/blog/kapsalon-reels-scroll-stoppen-3-seconden-2.jpg",
+    "/images/blog/kapsalon-software-kiezen-salongrootte.jpg": "/images/blog/kapsalon-software-kiezen-salongrootte-2.jpg",
+    "/images/blog/kapsalon-vindbaar-google-tips.jpg": "/images/blog/kapsalon-vindbaar-google-tips-2.jpg",
+    "/images/blog/kapsalon-website-diy-bureau-ai-2026-vergelijking.jpg": "/images/blog/kapsalon-website-diy-bureau-ai-2026-vergelijking-2.jpg",
+    "/images/blog/kapsalon-website-snelheid-laadtijd-boekingen.jpg": "/images/blog/kapsalon-website-snelheid-laadtijd-boekingen-2.jpg",
+    "/images/blog/kassa-software-kapsalon-een-systeem-of-twee.jpg": "/images/blog/kassa-software-kapsalon-een-systeem-of-twee-2.jpg",
+    "/images/blog/kassasysteem-kapsalon-pin-btw-dagafsluiting.jpg": "/images/blog/kassasysteem-kapsalon-pin-btw-dagafsluiting-2.jpg",
+    "/images/blog/kinderhaar-family-salon-kapper-specialisme.jpg": "/images/blog/kinderhaar-family-salon-kapper-specialisme-2.jpg",
+    "/images/blog/klantenkaart-kapsalon-punten-retentie-klantcommunicatie.jpg": "/images/blog/klantenkaart-kapsalon-punten-retentie-klantcommunicatie-2.jpg",
+    "/images/blog/klantsegmentatie-kapsalon-vip-klanten.jpg": "/images/blog/klantsegmentatie-kapsalon-vip-klanten-2.jpg",
+    "/images/blog/klanttevredenheid-meten-kapper.jpg": "/images/blog/klanttevredenheid-meten-kapper-2.jpg",
+    "/images/blog/lead-opvolging-kapper-dm-vaste-klant.jpg": "/images/blog/lead-opvolging-kapper-dm-vaste-klant-2.jpg",
+    "/images/blog/leads-opvolgen-als-kapper.jpg": "/images/blog/leads-opvolgen-als-kapper-2.jpg",
+    "/images/blog/leads-opvolgen-kapper-vaste-klant.jpg": "/images/blog/leads-opvolgen-kapper-vaste-klant-2.jpg",
+    "/images/blog/live-chat-of-ai-chatbot-kapsalon.jpg": "/images/blog/live-chat-of-ai-chatbot-kapsalon-2.jpg",
+    "/images/blog/lokale-landingspagina-kapper-per-stad.jpg": "/images/blog/lokale-landingspagina-kapper-per-stad-2.jpg",
+    "/images/blog/lokale-seo-kapper-meer-klanten.jpg": "/images/blog/lokale-seo-kapper-meer-klanten-2.jpg",
+    "/images/blog/managed-ai-vs-agency.jpg": "/images/blog/managed-ai-vs-agency-2.jpg",
+    "/images/blog/managed-ai-vs-agency.png": "/images/blog/managed-ai-vs-agency-2.jpg",
+    "/images/blog/mannenmode-kapper-barbershop-transformation.jpg": "/images/blog/mannenmode-kapper-barbershop-transformation-2.jpg",
+    "/images/blog/meertalige-ai-telefonist-kapsalon-engels-pools.jpg": "/images/blog/meertalige-ai-telefonist-kapsalon-engels-pools-2.jpg",
+    "/images/blog/merkverhaal-kapsalon-klanten-binden.jpg": "/images/blog/merkverhaal-kapsalon-klanten-binden-2.jpg",
+    "/images/blog/mobiel-boeken-salon-8-verbeteringen-conversie.jpg": "/images/blog/mobiel-boeken-salon-8-verbeteringen-conversie-2.jpg",
+    "/images/blog/multi-locatie-kapsalon-2-5-vestigingen-mkb-groei.jpg": "/images/blog/multi-locatie-kapsalon-2-5-vestigingen-mkb-groei-2.jpg",
+    "/images/blog/negatieve-review-kapper-reageren.jpg": "/images/blog/negatieve-review-kapper-reageren-2.jpg",
+    "/images/blog/negatieve-reviews-kapper-reageren.jpg": "/images/blog/negatieve-reviews-kapper-reageren-2.jpg",
+    "/images/blog/nfc-kaart-reviews-kapper.jpg": "/images/blog/nfc-kaart-reviews-kapper-2.jpg",
+    "/images/blog/nieuwe-klanten-werven-kapper.jpg": "/images/blog/nieuwe-klanten-werven-kapper-2.jpg",
+    "/images/blog/no-show-kosten-kapsalon.jpg": "/images/blog/no-show-kosten-kapsalon-2.jpg",
+    "/images/blog/no-shows-kapsalon-voorkomen.jpg": "/images/blog/no-shows-kapsalon-voorkomen-2.jpg",
+    "/images/blog/no-shows-kosten-kapsalon-per-jaar.jpg": "/images/blog/no-shows-kosten-kapsalon-per-jaar-2.jpg",
+    "/images/blog/online-afspraak-maken-kapper-boekingsflow-fricties.jpg": "/images/blog/online-afspraak-maken-kapper-boekingsflow-fricties-2.jpg",
+    "/images/blog/online-boekingssysteem-kapper-4-opties-vergeleken.jpg": "/images/blog/online-boekingssysteem-kapper-4-opties-vergeleken-2.jpg",
+    "/images/blog/online-marketing-kapsalon-kosten-per-maand.jpg": "/images/blog/online-marketing-kapsalon-kosten-per-maand-2.jpg",
+    "/images/blog/personal-branding-stylist-volle-eigen-agenda.jpg": "/images/blog/personal-branding-stylist-volle-eigen-agenda-2.jpg",
+    "/images/blog/photoshoot-kapsalon-12-maanden-content.jpg": "/images/blog/photoshoot-kapsalon-12-maanden-content-2.jpg",
+    "/images/blog/reactietijd-kapper-sneller-reageren-meer-klanten.jpg": "/images/blog/reactietijd-kapper-sneller-reageren-meer-klanten-2.jpg",
+    "/images/blog/review-borden-kapsalon-nfc-qr-sticker.jpg": "/images/blog/review-borden-kapsalon-nfc-qr-sticker-2.jpg",
+    "/images/blog/review-reactie-templates-kapper.jpg": "/images/blog/review-reactie-templates-kapper-2.jpg",
+    "/images/blog/review-vragen-timing-kapper.jpg": "/images/blog/review-vragen-timing-kapper-2.jpg",
+    "/images/blog/reviews-automatisch-verzamelen-kapper.jpg": "/images/blog/reviews-automatisch-verzamelen-kapper-2.jpg",
+    "/images/blog/robot-knipt-beter-dan-jij.jpg": "/images/blog/robot-knipt-beter-dan-jij-2.jpg",
+    "/images/blog/salon-overname-van-loondienst-naar-eigen-salon.jpg": "/images/blog/salon-overname-van-loondienst-naar-eigen-salon-2.jpg",
+    "/images/blog/salonized-alternatief-zonder-commissie.jpg": "/images/blog/salonized-alternatief-zonder-commissie-2.jpg",
+    "/images/blog/salonized-kosten-per-jaar-rekenvoorbeeld-kapsalon.jpg": "/images/blog/salonized-kosten-per-jaar-rekenvoorbeeld-kapsalon-2.jpg",
+    "/images/blog/salonpagina-boekingsplatform-eigen-vindbaarheid-kapsalon.jpg": "/images/blog/salonpagina-boekingsplatform-eigen-vindbaarheid-kapsalon-2.jpg",
+    "/images/blog/same-day-boeking-kapsalon.jpg": "/images/blog/same-day-boeking-kapsalon-2.jpg",
+    "/images/blog/samenwerken-als-kapper-partnerschappen.png": "/images/blog/samenwerken-als-kapper-partnerschappen-2.png",
+    "/images/blog/schema-markup-kapsalon-rich-snippets.jpg": "/images/blog/schema-markup-kapsalon-rich-snippets-2.jpg",
+    "/images/blog/senior-haar-oncology-haarverlies-kapper-specialisme.jpg": "/images/blog/senior-haar-oncology-haarverlies-kapper-specialisme-2.jpg",
+    "/images/blog/social-media-kappers-instagram.jpg": "/images/blog/social-media-kappers-instagram-2.jpg",
+    "/images/blog/social-media-kappers-instagram.png": "/images/blog/social-media-kappers-instagram-2.jpg",
+    "/images/blog/stoel-rental-freelance-stylisten-kapsalon.jpg": "/images/blog/stoel-rental-freelance-stylisten-kapsalon-2.jpg",
+    "/images/blog/tiktok-voor-kappers-eerste-video.jpg": "/images/blog/tiktok-voor-kappers-eerste-video-2.jpg",
+    "/images/blog/treatwell-alternatief-kapper.jpg": "/images/blog/treatwell-alternatief-kapper-2.jpg",
+    "/images/blog/trust-signals-kapper-website-converteren.jpg": "/images/blog/trust-signals-kapper-website-converteren-2.jpg",
+    "/images/blog/upselling-kapsalon-4-momenten-zonder-pushy.jpg": "/images/blog/upselling-kapsalon-4-momenten-zonder-pushy-2.jpg",
+    "/images/blog/voice-ai-of-antwoorddienst-voor-kapsalons-roi-vergelijking.jpg": "/images/blog/voice-ai-of-antwoorddienst-voor-kapsalons-roi-vergelijking-2.jpg",
+    "/images/blog/voice-ai-receptionist-kapsalon-vervangen-versterken.jpg": "/images/blog/voice-ai-receptionist-kapsalon-vervangen-versterken-2.jpg",
+    "/images/blog/voice-ai-vs-voicemail-kapsalon.jpg": "/images/blog/voice-ai-vs-voicemail-kapsalon-2.jpg",
+    "/images/blog/wachtlijst-kapsalon-lege-plekken-opvullen.jpg": "/images/blog/wachtlijst-kapsalon-lege-plekken-opvullen-2.jpg",
+    "/images/blog/wat-je-chatbot-over-prijzen-mag-zeggen-kapsalon.jpg": "/images/blog/wat-je-chatbot-over-prijzen-mag-zeggen-kapsalon-2.jpg",
+    "/images/blog/webshop-voor-kappers-aftercare-marges.jpg": "/images/blog/webshop-voor-kappers-aftercare-marges-2.jpg",
+    "/images/blog/welkom-mailflow-kapsalon-nieuwe-klanten.jpg": "/images/blog/welkom-mailflow-kapsalon-nieuwe-klanten-2.jpg",
+    "/images/blog/whatsapp-chatbot-kapsalon-avondaanvragen.jpg": "/images/blog/whatsapp-chatbot-kapsalon-avondaanvragen-2.jpg",
+    "/images/blog/whatsapp-herinneringen-chatbot-combineren.jpg": "/images/blog/whatsapp-herinneringen-chatbot-combineren-2.jpg",
+    "/images/blog/whatsapp-nazorg-kappers-rebook-flow.jpg": "/images/blog/whatsapp-nazorg-kappers-rebook-flow-2.jpg",
+    "/images/blog/workflow-automatisering-kapsalon-hoogste-roi.jpg": "/images/blog/workflow-automatisering-kapsalon-hoogste-roi-2.jpg"
+};
+
 function getSupportImage(heroImage: string): string {
-    const lastDot = heroImage.lastIndexOf(".");
-    if (lastDot === -1) return heroImage + "-2";
-    return heroImage.substring(0, lastDot) + "-2" + heroImage.substring(lastDot);
+    return cardHovers[heroImage] || "";
 }
 
 export default function BlogGrid({ posts, clusters }: BlogGridProps) {
@@ -87,7 +201,7 @@ export default function BlogGrid({ posts, clusters }: BlogGridProps) {
                     >
                         <Link
                             href={`/blog/${post.slug}`}
-                            className="relative h-48 w-full overflow-hidden" data-card-layout={articleLayout(post.slug)?.cover}
+                            className="blog-card-img relative w-full overflow-hidden"
                         >
                             {/* The first picture is the page's largest paint, so it never waits for lazy loading and is
                                 fetched first (measured 11-11: lazy-loaded LCP on mobile). The rest stay lazy so they do not compete. */}
@@ -100,8 +214,7 @@ export default function BlogGrid({ posts, clusters }: BlogGridProps) {
                                 fetchPriority={index === 0 ? "high" : "auto"}
                                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
-                            {/* Supporting image: only for articles from 2026-04-15 onwards */}
-                            {post.date >= "2026-04-15" && (
+                            {getSupportImage(post.image) && (
                                 <img
                                     src={getSupportImage(post.image)}
                                     alt={post.title}

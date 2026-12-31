@@ -14,5 +14,13 @@
     "related": "after",
     "summary": "first",
     "table": "wide"
+  },
+  "managed-ai-vs-agency": {
+    "cover": "left",
+    "position": "right",
+    "quote": "wide",
+    "related": "after",
+    "summary": "first",
+    "table": "wide"
   }
 }
