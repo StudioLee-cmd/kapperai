@@ -140,9 +140,9 @@ export default function ReviewPage() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
                         >
-                            <h2 className="text-2xl md:text-3xl font-bold mb-4 dark:text-white">Laat klanten eenvoudig een beoordeling achterlaten</h2>
+                            <h2 className="text-2xl md:text-3xl font-bold mb-4 dark:text-white">Waarom 5-sterren reviews je instroom verdubbelen</h2>
                             <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                                In Google Maps zien klanten beoordelingen bij je bedrijfsprofiel. Onze NFC-tools en software maken het voor je klanten dood-simpel om een 5-sterren review achter te laten, instant en vanaf hun telefoon.
+                                In de Google Maps lokale resultaten kiest 87% van de zoekers voor het bedrijf met de meeste en hoogste sterren. Onze NFC-tools en software maken het voor je klanten dood-simpel om een 5-sterren review achter te laten, instant en vanaf hun telefoon.
                             </p>
                         </motion.div>
                     </div>
