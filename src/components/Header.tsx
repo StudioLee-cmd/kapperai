@@ -1,19 +1,26 @@
 'use client';
 
-import dynamic from "next/dynamic";
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import React, { useState, useRef, useEffect } from 'react';
 import { Transition } from '@headlessui/react';
 import { HiOutlineXMark, HiBars3 } from 'react-icons/hi2';
 
 import Container from './Container';
-const StartChoiceModalLazy = dynamic(() => import('./StartChoiceModal'), { ssr: false });
 import { AnimatedThemeToggler } from './ui/animated-theme-toggler';
 import { siteDetails } from '@/data/siteDetails';
 import { menuItems } from '@/data/menuItems';
+import { homeAsks } from '@/data/hero';
+import styles from './Header.module.css';
+
+const formRoutes = ['/gratis-scan', '/demo', '/free-trial'];
+const compactRoutes = ['/', '/gratis-website', '/tarieven', ...formRoutes];
 
 const Header: React.FC = () => {
+    const pathname = usePathname();
+    const compact = compactRoutes.includes(pathname);
+    const inFlow = formRoutes.includes(pathname);
     const [isOpen, setIsOpen] = useState(false);
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const dropdownRef = useRef<HTMLLIElement>(null);
@@ -28,14 +35,13 @@ const Header: React.FC = () => {
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
-    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const toggleMenu = () => {
         setIsOpen(!isOpen);
     };
 
     return (
-        <header className="bg-transparent fixed top-0 left-0 right-0 z-50 mx-auto w-full pointer-events-none">
+        <header className={`fixed top-0 left-0 right-0 z-50 mx-auto w-full pointer-events-none ${compact ? styles.compact : ''} ${inFlow ? styles.inFlow : ''}`}>
             <Container className="!px-0">
                 <nav className="shadow-md md:shadow-none bg-transparent mx-auto flex justify-between items-start py-2 px-5 md:py-6">
                     {/* Logo */}
@@ -64,7 +70,7 @@ const Header: React.FC = () => {
                                         </button>
                                         <div className={`absolute top-full left-0 mt-1 bg-[var(--card-background)] border border-[var(--card-border)] rounded-xl shadow-xl py-2 min-w-[200px] z-50 transition-all duration-200 ease-out origin-top ${openDropdown === item.text ? "opacity-100 scale-y-100" : "opacity-0 scale-y-0 pointer-events-none"}`}>
                                             {item.children.map(child => (
-                                                <Link key={child.text} href={child.url} className="block px-4 py-2 text-sm text-foreground hover:text-primary hover:bg-[var(--card-border)]/30 transition-colors" onClick={() => setOpenDropdown(null)}>
+                                                <Link key={child.text} href={child.url} className="block px-4 py-2 text-sm text-foreground hover:underline dark:hover:text-primary hover:bg-[var(--card-border)]/30 transition-colors" onClick={() => setOpenDropdown(null)}>
                                                     {child.text}
                                                 </Link>
                                             ))}
@@ -78,12 +84,12 @@ const Header: React.FC = () => {
                             </li>
                         ))}
                         <li>
-                            <button
-                                onClick={() => setIsModalOpen(true)}
+                            <Link
+                                href={homeAsks.scan.href}
                                 className="text-black bg-primary hover:bg-primary-accent px-6 py-2 rounded-full transition-colors flex items-center justify-center whitespace-nowrap"
                             >
                                 Start Nu
-                            </button>
+                            </Link>
                         </li>
                         <li>
                             <AnimatedThemeToggler />
@@ -105,7 +111,7 @@ const Header: React.FC = () => {
                             ) : (
                                 <HiBars3 className="h-6 w-6" aria-hidden="true" />
                             )}
-                            <span className="sr-only">Toggle navigation</span>
+                            <span className="sr-only">{isOpen ? 'Menu sluiten' : 'Menu openen'}</span>
                         </button>
                     </div>
                 </nav>
@@ -130,32 +136,32 @@ const Header: React.FC = () => {
                                         <span className="text-foreground font-semibold block mb-2">{item.text}</span>
                                         <div className="pl-4 space-y-2">
                                             {item.children.map(child => (
-                                                <Link key={child.text} href={child.url} className="text-foreground hover:text-primary block text-sm" onClick={toggleMenu}>
+                                                <Link key={child.text} href={child.url} className="text-foreground hover:underline dark:hover:text-primary block text-sm" onClick={toggleMenu}>
                                                     {child.text}
                                                 </Link>
                                             ))}
                                         </div>
                                     </div>
                                 ) : (
-                                    <Link href={item.url} className="text-foreground hover:text-primary block" onClick={toggleMenu}>
+                                    <Link href={item.url} className="text-foreground hover:underline dark:hover:text-primary block" onClick={toggleMenu}>
                                         {item.text}
                                     </Link>
                                 )}
                             </li>
                         ))}
                         <li>
-                            <button
-                                onClick={() => { setIsModalOpen(true); toggleMenu(); }}
+                            <Link
+                                href={homeAsks.scan.href}
+                                onClick={() => setIsOpen(false)}
                                 className="text-black bg-primary hover:bg-primary-accent px-5 py-2 rounded-full block w-fit"
                             >
                                 Start Nu
-                            </button>
+                            </Link>
                         </li>
                     </ul>
                 </div>
             </Transition>
 
-            {isModalOpen && <StartChoiceModalLazy isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />}
         </header>
     );
 };

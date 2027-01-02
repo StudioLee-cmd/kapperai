@@ -30,7 +30,7 @@ const LegalPage: React.FC = () => {
                             <li><strong>Adres:</strong> {footerDetails.address}</li>
                             <li><strong>KVK (KvK):</strong> {footerDetails.kvk}</li>
                             <li><strong>BTW (VAT):</strong> {footerDetails.btw}</li>
-                            <li><strong>Email:</strong> <a href={("mailto:" + publicContacts.primary.email)} className="text-primary hover:underline">{publicContacts.primary.email}</a></li>
+                            <li><strong>Email:</strong> <a href={("mailto:" + publicContacts.primary.email)} className="text-foreground dark:text-primary underline">{publicContacts.primary.email}</a></li>
                         </ul>
                     </div>
                 </div>

@@ -52,7 +52,7 @@ export default function SocialMediaContent() {
       <section className="py-12 md:py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <motion.p
-            className="text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
+            className="text-foreground dark:text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
           >
             Strategie & Uitvoering
           </motion.p>
@@ -338,19 +338,19 @@ export default function SocialMediaContent() {
           <h3 className="text-xl md:text-2xl font-bold text-center mb-6">Combineer met andere AI-tools</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Link href="/chatbot" className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">AI Chatbot</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">AI Chatbot</h3>
                 <p className="text-foreground-accent text-sm mb-3">Vangt nieuwe leads op die via Instagram of TikTok naar je website komen.</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
               </Link>
               <Link href="/seo" className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">SEO voor Kappers</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">SEO voor Kappers</h3>
                 <p className="text-foreground-accent text-sm mb-3">Social media + SEO = volledige online dekking voor jouw kapsalon.</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
               </Link>
               <Link href="/reviews" className="group border border-[var(--card-border)] rounded-2xl p-6 bg-[var(--card-background)] hover:border-primary/40 transition-all">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Reviews</h3>
+                <h3 className="text-lg font-bold mb-2 group-hover:underline dark:group-hover:text-primary">Reviews</h3>
                 <p className="text-foreground-accent text-sm mb-3">Posts met klant-reviews converteren beter dan generieke content.</p>
-                <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-foreground dark:text-primary text-sm font-semibold">Bekijk <BsArrowRight size={14} /></span>
               </Link>
           </div>
         </div>
@@ -365,7 +365,7 @@ export default function SocialMediaContent() {
               <details key={i} className="group border border-[var(--card-border)] rounded-xl">
                 <summary className="cursor-pointer p-5 font-semibold flex justify-between items-center">
                   {faq.q}
-                  <span className="text-primary group-open:rotate-45 transition-transform text-2xl">+</span>
+                  <span className="text-foreground dark:text-primary group-open:rotate-45 transition-transform text-2xl">+</span>
                 </summary>
                 <div className="px-5 pb-5 text-foreground-accent">{faq.a}</div>
               </details>
@@ -393,7 +393,7 @@ export default function SocialMediaContent() {
             </a>
           </div>
           <p className="text-sm text-foreground-accent mt-6">
-            <a href="/tarieven" className="text-primary hover:underline inline-flex items-center gap-1">
+            <a href="/tarieven" className="text-foreground dark:text-primary underline inline-flex items-center gap-1">
               Bekijk alle tarieven <BsArrowRight />
             </a>
           </p>

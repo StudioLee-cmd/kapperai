@@ -12,13 +12,15 @@
 //
 // Wijzig je de boodschap van dit merk, wijzig 'm hier MEE. De gate meet deze routes sinds 28-07 ook
 // op toon (`check_propositie_contract.py` §TOON), dus een vergeten metadata-regel gaat vanzelf rood.
+import { heroDetails } from '@/data/hero';
+
 export const siteDetails = {
     siteName: 'KapperAI',
     niche: 'Kappers',
     siteUrl: 'https://www.kapperai.nl/',
     metadata: {
         title: 'KapperAI | AI assistent voor jouw kapsalon',
-        description: 'Website, telefoon, afspraken en vindbaarheid voor je kapsalon, draaiend opgeleverd. Je zaak loopt door terwijl jij knipt.',
+        description: `Een website met chatbot voor je kapsalon. ${heroDetails.phoneOffer} Je zaak loopt door terwijl jij knipt.`,
     },
     language: 'nl-NL',
     locale: 'nl-NL',

@@ -28,9 +28,26 @@ const STATIC_LASTMOD_BY_ROUTE: Record<string, string> = {
 }
 const STATIC_LASTMOD_FALLBACK = '2026-08-14'
 const STATIC_LASTMOD = new Date(`${STATIC_LASTMOD_FALLBACK}T00:00:00Z`)
-const staticLastmod = (route: string): Date =>
-    new Date(`${STATIC_LASTMOD_BY_ROUTE[route] ?? STATIC_LASTMOD_FALLBACK}T00:00:00Z`)
 // ─── SITEMAP-LASTMOD:EIND
+
+// Content date from this preview, kept until the fleet's generated dates catch up.
+const PREVIEW_LASTMOD_BY_ROUTE: Record<string, string> = {
+    '/': '2026-12-27',
+    '/gratis-scan': '2026-12-27',
+    '/voice-ai': '2026-12-27',
+    '/gratis-website': '2026-12-27',
+    '/free-trial': '2026-12-27',
+    '/tarieven': '2026-12-27',
+    '/chatbot': '2026-12-27',
+    '/automatisering': '2026-12-27',
+}
+
+const staticLastmod = (route: string): Date => {
+    const recorded = STATIC_LASTMOD_BY_ROUTE[route] ?? STATIC_LASTMOD_FALLBACK
+    const preview = PREVIEW_LASTMOD_BY_ROUTE[route]
+    const date = preview && preview > recorded ? preview : recorded
+    return new Date(`${date}T00:00:00Z`)
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://www.kapperai.nl'
@@ -57,10 +74,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: (route === '/tarieven' || route === '/gratis-website') ? 0.9 : 0.7,
     }))
 
-    // Homepage — gets a "fresh" signal whenever a new article is published
+    // The homepage changes when its own layout changes or its latest articles change.
+    const homeRedesign = staticLastmod('/')
     const home = [{
         url: `${baseUrl}/`,
-        lastModified: latestPostDate,
+        lastModified: latestPostDate > homeRedesign ? latestPostDate : homeRedesign,
         changeFrequency: 'daily' as const,
         priority: 1,
     }]

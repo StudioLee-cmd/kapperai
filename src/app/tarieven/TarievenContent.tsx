@@ -2,6 +2,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { BsCheck2Circle, BsArrowRight, BsWhatsapp, BsCalendar3 } from "react-icons/bs";
+import { ezidaPlan } from "@/data/ezidaPlan";
+import { heroDetails } from "@/data/hero";
 import { siteDetails } from "@/data/siteDetails";
 import { comparisonData, totalTraditionalCost, onzePrijsPerMaand } from "@/data/comparison";
 
@@ -35,7 +37,7 @@ const plans = [
   },
   {
     name: "Laten draaien",
-    price: "€79",
+    price: `€${ezidaPlan.price}`,
     period: "/maand",
     description:
       "Een website die stilstaat levert niets op. Dit laat 'm draaien: live gezet, bijgehouden en een chatbot die vragen opvangt.",
@@ -44,7 +46,8 @@ const plans = [
       "Hosting en SSL",
       "AI-chatbot op je website, met beperkt gebruik",
       "Maandelijks opzegbaar",
-      "Artikelen, posts en de AI-telefonist neem je erbij wanneer jij wilt",
+      "Zelf elke week een SEO-artikel en een socialmediapost maken",
+      heroDetails.phoneOffer,
     ],
     cta: "Zo wil ik het",
     ctaLink: "/gratis-scan",
@@ -71,7 +74,7 @@ const faqs = [
   },
   {
     q: "Wat krijg ik dan níét gratis?",
-    a: "Het draaiend krijgen en houden. Live zetten, gevonden worden, teksten die blijven komen, iemand die opneemt. Dát is het werk, en dat zit in het abonnement. Een website die stilstaat levert niets op. Daarom geven we het ontwerp weg en niet het draaien.",
+    a: `Je betaalt voor het bouwen, online zetten en onderhouden van je website. In het abonnement zit ook de chatbot op je site, met beperkt gebruik. ${heroDetails.phoneOffer} Het ontwerp en het ontwerpbestand krijg je gratis.`,
   },
   {
     q: "Kan ik de website ook gewoon kopen?",
@@ -79,7 +82,7 @@ const faqs = [
   },
   {
     q: `Wat kost het als ik het los zou regelen?`,
-    a: `Meer. Een boekingssysteem, hosting, een socialplanner, iemand voor je blogs en iemand voor je advertenties: los bij elkaar loopt dat op tot ongeveer €${totalTraditionalCost} per maand. Bij ons zit het in één rekening. Vergelijk dus de rekening, niet de onderdelen.`,
+    a: `Meer. Een boekingssysteem, hosting, een socialplanner, iemand voor je blogs en iemand voor je advertenties: los bij elkaar loopt dat op tot ongeveer €${totalTraditionalCost} per maand. Bij ons hangt de rekening af van wat je kiest. ${heroDetails.phoneOffer}`,
   },
   {
     q: "Hoe verschilt dit van een traditioneel bureau?",
@@ -99,7 +102,7 @@ export default function TarievenContent() {
       <section className="py-12 md:py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <motion.p
-            className="text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
+            className="text-foreground dark:text-primary font-semibold text-sm uppercase tracking-wider mb-4 sl-reveal"
           >
             Eerlijk verhaal
           </motion.p>
@@ -199,13 +202,13 @@ export default function TarievenContent() {
               </div>
             </div>
             <div className="rounded-2xl border border-primary bg-[var(--card-background)] p-6 shadow-xl shadow-primary/10">
-              <p className="text-sm font-semibold text-primary mb-4">Bij {brand}, in één rekening</p>
+              <p className="text-sm font-semibold text-foreground dark:text-primary mb-4">Bij {brand}, in één rekening</p>
               <p className="text-foreground-accent text-sm mb-6">
-                Alles hierboven, maar dan door ons geregeld en op elkaar aangesloten. Eén factuur, één
-                aanspreekpunt, en niemand die naar de ander wijst als er iets niet werkt.
+                We stemmen het werk af op wat je salon nodig heeft. Je krijgt één factuur en één
+                aanspreekpunt. {heroDetails.phoneOffer}
               </p>
               <div className="flex items-baseline gap-2 mb-2">
-                <span className="text-4xl md:text-5xl font-black text-primary">Vanaf € {onzePrijsPerMaand},-</span>
+                <span className="text-4xl md:text-5xl font-black text-foreground dark:text-primary">Vanaf € {onzePrijsPerMaand},-</span>
                 <span className="text-foreground-accent text-sm">per maand</span>
               </div>
               <p className="text-sm text-green-500 font-semibold mb-6">
@@ -233,11 +236,11 @@ export default function TarievenContent() {
             {customOptions.map((opt) => (
               <div key={opt.name} className="border border-[var(--card-border)] rounded-2xl p-6">
                 <h3 className="text-lg font-bold mb-1">{opt.name}</h3>
-                <p className="text-2xl font-bold text-primary mb-3">{opt.price}</p>
+                <p className="text-2xl font-bold text-foreground dark:text-primary mb-3">{opt.price}</p>
                 <p className="text-foreground-accent text-sm mb-6">{opt.description}</p>
                 <a
                   href={opt.ctaLink}
-                  className="inline-flex items-center gap-2 text-primary font-semibold hover:underline"
+                  className="inline-flex items-center gap-2 text-foreground dark:text-primary font-semibold hover:underline"
                 >
                   {opt.cta} <BsArrowRight />
                 </a>
@@ -281,7 +284,7 @@ export default function TarievenContent() {
               <details key={i} className="group border border-[var(--card-border)] rounded-xl">
                 <summary className="cursor-pointer p-5 font-semibold text-lg flex justify-between items-center">
                   {faq.q}
-                  <span className="text-primary group-open:rotate-45 transition-transform text-2xl">+</span>
+                  <span className="text-foreground dark:text-primary group-open:rotate-45 transition-transform text-2xl">+</span>
                 </summary>
                 <div className="px-5 pb-5 text-foreground-accent">{faq.a}</div>
               </details>
