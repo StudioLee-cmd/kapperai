@@ -427,8 +427,7 @@ export default function AutomatiseringContent() {
               Klanten communiceren waar ze toch al kijken
             </h2>
             <p className="text-foreground-accent leading-relaxed mb-4">
-              98% van Nederland leest WhatsApp-berichten binnen een uur, veel
-              hoger dan e-mail of zelfs SMS. Daarom sturen we elke automatische
+              WhatsApp is een van de kanalen voor je automatische berichten. Daarom sturen we elke automatische
               flow eerst via WhatsApp, met SMS als backup en e-mail als
               bevestiging.
             </p>

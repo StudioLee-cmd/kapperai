@@ -48,7 +48,7 @@ const features = [
   {
     icon: BsCalendar3,
     title: "Afspraken boeken",
-    desc: `Klanten plannen direct een afspraak via de chatbot, zonder dat jij hoeft te bellen of mailen.`,
+    desc: `Klanten plannen direct een afspraak via de chatbot, zonder dat jij hoeft te bellen of mailen. Voor een eerste behandeling die lastig te plannen is, kun je ook eerst een korte kennismaking aanbieden. Zo kan je salon inschatten hoeveel tijd de behandeling vraagt.`,
   },
   {
     icon: BsGlobe,
@@ -352,9 +352,7 @@ export default function ChatbotContent() {
               <p>
                 In de {nicheSingular}sbranche draait alles om snelheid en vertrouwen. Een
                 klant die via Google op jouw website landt, verwacht direct
-                antwoord. Niet morgen, niet over een uur, maar nu. Uit onderzoek
-                blijkt dat 78% van de leads kiest voor het bedrijf dat als
-                eerste reageert. Met een AI chatbot ben jij dat bedrijf, altijd.
+                antwoord. Niet morgen, niet over een uur, maar nu. Met een AI-chatbot reageer je altijd als eerste.
               </p>
               <p>
                 Daarnaast bespaar je als ondernemer enorm veel tijd. Geen
